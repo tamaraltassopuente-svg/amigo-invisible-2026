@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>🎄 Amigo Invisible Navideño 2026</title>
 <style>
   :root {
@@ -95,7 +95,7 @@
     color: #7f1d1d;
     padding: 14px;
     border-radius: 14px;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 800;
     margin-bottom: 16px;
     text-align: center;
@@ -236,7 +236,7 @@
     margin: 0 0 6px;
   }
 
-  /* Bloque Extra Grande de Login para Adultos Mayores */
+  /* Bloque Extra Grande de Login */
   .login-card-panel {
     background-color: #ffffff;
     border: 4px solid #14532d;
@@ -255,7 +255,7 @@
 
   .login-card-panel p {
     margin: 0 0 18px;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 600;
     color: #1f2937;
     line-height: 1.4;
@@ -265,16 +265,100 @@
     display: block;
     width: 100%;
     max-width: 480px;
-    height: 66px;
+    height: 62px;
     margin: 0 auto 18px;
-    padding: 14px 18px;
-    font-size: 22px;
+    padding: 12px 16px;
+    font-size: 21px;
     font-weight: 800;
     color: #111827;
     background-color: #ffffff;
     border: 3px solid #14532d;
     border-radius: 16px;
     cursor: pointer;
+  }
+
+  /* Teclado numérico táctil en pantalla (sin abrir teclado de Android/iOS) */
+  .admin-pin-panel {
+    max-width: 360px;
+    margin: 0 auto 18px;
+    background-color: #fef3c7;
+    border: 3px solid #d97706;
+    border-radius: 18px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .admin-pin-title {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #92400e;
+    margin-bottom: 10px;
+  }
+
+  .pin-dots-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .pin-dot-box {
+    width: 46px;
+    height: 48px;
+    border-radius: 12px;
+    border: 3px solid #b45309;
+    background-color: #ffffff;
+    font-size: 26px;
+    font-weight: 900;
+    color: #78350f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pin-dot-box.filled {
+    background-color: #fde68a;
+  }
+
+  .pin-keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .pin-key-btn {
+    height: 50px;
+    border-radius: 12px;
+    border: 2px solid #b45309;
+    background-color: #ffffff;
+    color: #1f2937;
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    user-select: none;
+  }
+
+  .pin-key-btn:active {
+    background-color: #fde68a;
+    transform: scale(0.97);
+  }
+
+  .pin-key-btn.key-clear {
+    background-color: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+    font-size: 15px;
+  }
+
+  .pin-key-btn.key-ok {
+    background-color: #166534;
+    border-color: #14532d;
+    color: #ffffff;
+    font-size: 15px;
   }
 
   .btn-primary {
@@ -284,7 +368,7 @@
     border: 3px solid #fbbf24;
     border-radius: 18px;
     padding: 16px 24px;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 900;
     cursor: pointer;
     box-shadow: 0 8px 18px rgba(20, 83, 45, 0.35);
@@ -293,14 +377,14 @@
 
   .btn-primary:disabled {
     opacity: 0.6;
-    cursor: wait;
+    cursor: not-allowed;
   }
 
   .btn-full-login {
     display: block;
     width: 100%;
     max-width: 480px;
-    min-height: 66px;
+    min-height: 62px;
     margin: 0 auto;
   }
 
@@ -312,6 +396,18 @@
   .btn-blue {
     background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
     border-color: #bae6fd;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+    color: #fef08a;
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(153, 27, 27, 0.25);
   }
 
   /* Barra Superior de Usuario */
@@ -339,10 +435,48 @@
     color: #1f2937;
     border: 2px solid #9ca3af;
     border-radius: 12px;
-    padding: 12px 16px;
-    font-size: 1.05rem;
+    padding: 10px 14px;
+    font-size: 1rem;
     font-weight: 800;
     cursor: pointer;
+  }
+
+  /* Tarjeta Mi Amigo Invisible en vista de Usuario */
+  .my-secret-santa-card {
+    background: linear-gradient(160deg, #991b1b 0%, #680f0f 100%);
+    border: 3px solid #fbbf24;
+    border-radius: 20px;
+    padding: 18px 14px;
+    margin-bottom: 18px;
+    color: #fffbeb;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(104, 15, 15, 0.28);
+  }
+
+  .my-secret-santa-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #fef08a;
+  }
+
+  .my-secret-santa-card p {
+    margin: 0 0 14px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: #fef3c7;
+  }
+
+  .my-secret-santa-pending {
+    background-color: #fef3c7;
+    border: 2px solid #f59e0b;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 18px;
+    color: #78350f;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
   }
 
   /* Cartel Reglas en Formulario */
@@ -365,14 +499,14 @@
 
   .important-rule-box p {
     margin: 0 0 8px;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 700;
     line-height: 1.4;
   }
 
   .important-rule-box .rule-sub {
     display: block;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 600;
   }
 
@@ -399,13 +533,13 @@
   }
 
   .collapsed-title {
-    font-size: 1.18rem;
+    font-size: 1.15rem;
     font-weight: 800;
     color: #14532d;
   }
 
   .collapsed-meta {
-    font-size: 0.98rem;
+    font-size: 0.95rem;
     color: #166534;
     margin-top: 4px;
   }
@@ -418,7 +552,7 @@
   }
 
   .wish-title {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     font-weight: 900;
     color: #991b1b;
   }
@@ -428,7 +562,7 @@
     color: #166534;
     padding: 5px 12px;
     border-radius: 999px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 800;
   }
 
@@ -437,13 +571,13 @@
     color: #374151;
     padding: 5px 12px;
     border-radius: 999px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 800;
   }
 
   label.field-label {
     display: block;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 800;
     margin-bottom: 8px;
     color: #111827;
@@ -451,7 +585,7 @@
 
   input[type="text"], input[type="url"] {
     width: 100%;
-    font-size: 1.15rem;
+    font-size: 16px;
     padding: 14px;
     border-radius: 12px;
     border: 2px solid #6b7280;
@@ -488,8 +622,8 @@
     background-color: #e5e7eb;
     border: none;
     border-radius: 10px;
-    padding: 10px 14px;
-    font-size: 1rem;
+    padding: 10px 12px;
+    font-size: 0.96rem;
     font-weight: 800;
     cursor: pointer;
     color: #1f2937;
@@ -552,13 +686,13 @@
 
   .next-wish-prompt h4 {
     margin: 0 0 6px;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     color: #1e3a8a;
   }
 
   .next-wish-prompt p {
     margin: 0 0 14px;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 600;
   }
 
@@ -579,13 +713,13 @@
     background-color: #dcfce7;
     border: 3px solid #16a34a;
     border-radius: 20px;
-    padding: 22px 16px;
+    padding: 20px 14px;
     text-align: center;
   }
 
   .saved-banner h3 {
     margin: 0 0 12px;
-    font-size: 1.65rem;
+    font-size: 1.5rem;
     color: #14532d;
   }
 
@@ -593,9 +727,9 @@
     background-color: #ffffff;
     border: 2px solid #86efac;
     border-radius: 14px;
-    padding: 16px;
-    margin: 12px 0 18px;
-    font-size: 1.2rem;
+    padding: 14px;
+    margin: 12px 0 16px;
+    font-size: 1.12rem;
     line-height: 1.5;
     color: #1f2937;
   }
@@ -604,15 +738,15 @@
     text-align: left;
     background-color: #f0fdf4;
     border-radius: 12px;
-    padding: 14px 18px;
+    padding: 14px 16px;
     margin-bottom: 18px;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
 
   /* Panel Admin */
   .sync-badge {
     display: inline-block;
-    padding: 6px 12px;
+    padding: 8px 12px;
     border-radius: 10px;
     font-size: 0.92rem;
     font-weight: 800;
@@ -642,14 +776,14 @@
 
   .admin-card h3 {
     margin-top: 0;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     color: #991b1b;
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
   }
 
   th, td {
@@ -715,20 +849,8 @@
     padding: 10px 14px;
     border-radius: 10px;
     font-weight: 800;
-    font-size: 1rem;
+    font-size: 0.98rem;
     display: inline-block;
-    margin: 3px 4px 3px 0;
-  }
-
-  .sim-btn {
-    background-color: #1d4ed8;
-    color: #ffffff;
-    border: none;
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-weight: 800;
-    font-size: 0.95rem;
-    cursor: pointer;
     margin: 3px 4px 3px 0;
   }
 
@@ -744,7 +866,7 @@
     margin: 3px 0;
   }
 
-  /* Vista Revelación de Ticket Secreto */
+  /* Vista Revelación de Ticket Secreto / Mi Amigo Invisible */
   .ticket-reveal-box {
     background-color: #ffffff;
     border: 4px solid #dc2626;
@@ -756,7 +878,7 @@
   .target-badge {
     background: linear-gradient(135deg, #14532d 0%, #166534 100%);
     color: #fef08a;
-    font-size: 1.9rem;
+    font-size: 1.85rem;
     font-weight: 900;
     padding: 16px 20px;
     border-radius: 18px;
@@ -781,7 +903,7 @@
     color: #ffffff !important;
     text-decoration: none;
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 1rem;
     border-radius: 12px;
     border: 2px solid #93c5fd;
     word-break: break-all;
@@ -824,33 +946,32 @@
   .hidden {
     display: none !important;
   }
-  display: none !important;
-  }
-@media (max-width: 540px) {
+
+  /* Adaptación móvil (Celulares) */
+  @media (max-width: 540px) {
     body { padding: 6px; }
     .container { border-radius: 18px; border-width: 3px; }
     header { padding: 14px 10px; }
     .garland-strip { font-size: 1.1rem; letter-spacing: 2px; }
     header h1 { font-size: 1.45rem; }
-    header p { font-size: 1rem; }
+    header p { font-size: 0.98rem; }
     .content { padding: 12px 10px 22px; }
     .flyer-card { padding: 16px 10px; }
     .flyer-title { font-size: 1.4rem; letter-spacing: 2px; }
     .flyer-text { font-size: 1.05rem; }
     .flyer-budget { font-size: 1.25rem; }
-    details.kids-accordion > summary { font-size: 1rem; padding: 12px 14px; }
+    details.kids-accordion > summary { font-size: 0.98rem; padding: 12px 14px; }
     .login-card-panel { padding: 18px 12px; }
     .login-card-panel h2 { font-size: 1.45rem; }
     .login-card-panel p { font-size: 1.05rem; }
     .big-select { height: 56px; font-size: 18px; padding: 10px 12px; }
     .btn-primary { font-size: 18px; padding: 14px 16px; min-height: 54px; }
-    .top-user-strip .saludo { font-size: 1.15rem; }
+    .top-user-strip .saludo { font-size: 1.18rem; }
     .wish-card { padding: 14px 10px; }
     .wish-title { font-size: 1.15rem; }
     label.field-label { font-size: 1.05rem; }
-    input[type="text"], input[type="url"], input[type="password"] { font-size: 16px; padding: 12px; }
     th, td { padding: 8px 4px; font-size: 0.92rem; }
-    .wa-btn, .sim-btn, .copy-btn { display: block; width: 100%; text-align: center; margin: 4px 0; }
+    .wa-btn, .copy-btn { display: block; width: 100%; text-align: center; margin: 4px 0; }
     .target-badge { font-size: 1.45rem; padding: 12px; }
   }
 </style>
@@ -868,32 +989,32 @@
     <div id="loading-bar" class="loading-bar hidden">⏳ Conectando con la planilla familiar...</div>
     <div id="toast-msg" class="toast hidden"></div>
 
-    <!-- VISTA ESPECIAL: REVELACIÓN DE LINK SECRETO -->
+    <!-- VISTA: MI AMIGO INVISIBLE / REVELACIÓN DE SOBRE SECRETO -->
     <div id="view-ticket" class="hidden">
       <div class="ticket-reveal-box">
-        <div style="font-size:1.35rem; font-weight:900; color:#7f1d1d;">
+        <div style="font-size:1.3rem; font-weight:900; color:#7f1d1d;">
           🎅 ¡Hola <span id="ticket-giver-name">...</span>! Este es tu Amigo Invisible
         </div>
-        <p style="font-size:1.15rem; margin:10px 0 4px; color:#374151;">
+        <p style="font-size:1.1rem; margin:10px 0 4px; color:#374151;">
           🤫 Mensaje secreto y confidencial — En esta Navidad te tocó regalarle a:
         </p>
         <div class="target-badge" id="ticket-receiver-name">🎁 ...</div>
-        <p style="font-size:1.15rem; color:#374151; margin-bottom:18px;">
+        <p style="font-size:1.1rem; color:#374151; margin-bottom:18px;">
           Valor sugerido: <strong>$30.000 a $40.000</strong>
         </p>
 
         <div style="text-align:left;">
-          <h3 style="color:#14532d; font-size:1.35rem; margin-bottom:10px;">📋 Su carta a Papá Noel:</h3>
+          <h3 style="color:#14532d; font-size:1.3rem; margin-bottom:10px;">📋 Su carta a Papá Noel:</h3>
           <div id="ticket-wishes-list"></div>
         </div>
 
         <div class="ticket-kids-section">
           <div style="text-align:center; margin-bottom:12px;">
             <span class="flyer-pill" style="margin:0 0 8px;">MATHEO, LOLA, BRUNO, VITTO</span>
-            <div style="font-size:1.2rem; font-weight:900; color:#fef08a;">
+            <div style="font-size:1.15rem; font-weight:900; color:#fef08a;">
               REGALO OBLIGATORIO o NADA
             </div>
-            <div style="font-size:1.05rem; color:#fde68a; font-style:italic;">
+            <div style="font-size:1rem; color:#fde68a; font-style:italic;">
               (pequeño presente 🎁, que no haya diferencias)
             </div>
           </div>
@@ -901,7 +1022,7 @@
         </div>
 
         <div style="margin-top:22px; padding-top:16px; border-top:2px dashed #e5e7eb;">
-          <button type="button" class="btn-switch" onclick="exitTicketView()">⬅️ Ir a la pantalla principal</button>
+          <button type="button" id="btn-ticket-back" class="btn-primary" style="width:100%; max-width:380px;" onclick="exitTicketView()">⬅️ Volver</button>
         </div>
       </div>
     </div>
@@ -919,7 +1040,6 @@
 
         <hr class="flyer-divider">
 
-        <!-- Acordeón nativo HTML5 <details> para los deseos de los chicos -->
         <details class="kids-accordion" id="home-kids-details">
           <summary>🎁 MATHEO, LOLA, BRUNO, VITTO (Tocá acá para ver sus deseos)</summary>
           <div class="home-kids-board">
@@ -936,8 +1056,8 @@
 
       <div class="login-card-panel">
         <h2>¡Hola! ¿Quién sos?</h2>
-        <p>Elegí tu nombre de la lista para escribir tu carta a Papá Noel:</p>
-        <select id="user-select" class="big-select" aria-label="Elegí tu nombre">
+        <p>Elegí tu nombre de la lista para entrar a tu carta o ver a tu Amigo Invisible:</p>
+        <select id="user-select" class="big-select" aria-label="Elegí tu nombre" onchange="onUserSelectChange()">
           <option value="" selected>-- Elegí tu nombre acá --</option>
           <option value="Tamara">Tamara (Admin)</option>
           <option value="Cristian Gustavo">Cristian Gustavo (Admin)</option>
@@ -951,25 +1071,54 @@
           <option value="Matias">Matias</option>
           <option value="Emilio">Emilio</option>
         </select>
+
+        <!-- Teclado numérico en pantalla exclusivo para Tamara y Cristian (cero teclado Android/iOS) -->
+        <div id="admin-pin-box" class="admin-pin-panel hidden">
+          <span class="admin-pin-title">🔐 Tocá tu clave de Admin (4 números):</span>
+          <div class="pin-dots-row" id="pin-dots-display">
+            <div class="pin-dot-box" id="pin-dot-0"></div>
+            <div class="pin-dot-box" id="pin-dot-1"></div>
+            <div class="pin-dot-box" id="pin-dot-2"></div>
+            <div class="pin-dot-box" id="pin-dot-3"></div>
+          </div>
+          <div class="pin-keypad-grid">
+            <button type="button" class="pin-key-btn" onclick="pressPinDigit('1')">1</button>
+            <button type="button" class="pin-key-btn" onclick="pressPinDigit('2')">2</button>
+            <button type="button" class="pin-key-btn" onclick="pressPinDigit('3')">3</button>
+            <button type="button" class="pin-key-btn" onclick="pressPinDigit('4')">4</button>
+            <button type="button" class="pin-key-btn" onclick="pressPinDigit('5')">5</button>
+            <button type="button" class="pin-key-btn" onclick="pressPinDigit('6')">6</button>
+            <button type="button" class="pin-key-btn" onclick="pressPinDigit('7')">7</button>
+            <button type="button" class="pin-key-btn" onclick="pressPinDigit('8')">8</button>
+            <button type="button" class="pin-key-btn" onclick="pressPinDigit('9')">9</button>
+            <button type="button" class="pin-key-btn key-clear" onclick="clearPinDigits()">⌫ Borrar</button>
+            <button type="button" class="pin-key-btn" onclick="pressPinDigit('0')">0</button>
+            <button type="button" class="pin-key-btn key-ok" onclick="loginSelected()">✅ Entrar</button>
+          </div>
+        </div>
+
         <button type="button" id="btn-login-submit" class="btn-primary btn-full-login" onclick="loginSelected()">
           Entrar a mi carta 🎁
         </button>
       </div>
     </div>
 
-    <!-- PASO 2: VISTA CARGA DE DESEOS (ADULTOS O NIÑOS) -->
+    <!-- PASO 2: VISTA CARGA DE DESEOS Y ACCESO A MI AMIGO INVISIBLE -->
     <div id="view-user" class="hidden">
       <div class="top-user-strip">
         <span class="saludo" id="user-greeting">Hola!</span>
         <button type="button" class="btn-switch" id="btn-user-back" onclick="handleBackFromUserView()">🔄 Cambiar de persona</button>
       </div>
 
+      <!-- Bloque persistente de Mi Amigo Invisible para el usuario -->
+      <div id="user-secret-santa-area"></div>
+
       <div id="user-saved-state" class="saved-banner hidden">
         <h3>✅ ¡Tus deseos quedaron guardados!</h3>
         <div class="notice-box">
           🎄 <strong>Cuando estén todos los deseos cargados se hace el sorteo.</strong><br><br>
-          📲 Te va a llegar un <strong>WhatsApp de Cristian o Tamara</strong> con los deseos de tu amigo invisible y la carta de los chicos.<br>
-          <span style="font-size:1.05rem; color:#15803d; display:block; margin-top:8px;">
+          📲 También te va a llegar un <strong>WhatsApp de Cristian o Tamara</strong> con los deseos de tu amigo invisible y la carta de los chicos.<br>
+          <span style="font-size:1rem; color:#15803d; display:block; margin-top:8px;">
             🤫 <em>Tranquilo/a: los admins tampoco sabrán a quién le tocó cada uno (cero spoilers).</em>
           </span>
         </div>
@@ -1020,9 +1169,10 @@
     <div id="view-admin" class="hidden">
       <div class="top-user-strip">
         <span class="saludo" id="admin-greeting">👑 Panel Admin</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-mini add" onclick="refreshFromSheet()">🔄 Actualizar datos</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; width:100%;">
+          <button type="button" class="btn-gold" onclick="openMySecretSantaFromAdmin()">🎅 Mi Amigo Invisible</button>
           <button type="button" class="btn-mini add" onclick="switchAdminToOwnWishes()">🎁 Cargar MIS deseos</button>
+          <button type="button" class="btn-mini add" onclick="refreshFromSheet()">🔄 Actualizar</button>
           <button type="button" class="btn-switch" onclick="goHome()">🚪 Salir</button>
         </div>
       </div>
@@ -1054,9 +1204,9 @@
       </div>
 
       <div class="draw-box">
-        <h3 style="margin-top:0; font-size:1.4rem; color:#92400e;">🎲 Sorteo del Amigo Invisible (Cero Spoilers)</h3>
+        <h3 style="margin-top:0; font-size:1.35rem; color:#92400e;">🎲 Sorteo del Amigo Invisible (Cero Spoilers)</h3>
         <p style="margin-top:0; line-height:1.45;">
-          El botón <strong>💬 Enviar WhatsApp</strong> abre directamente el WhatsApp de cada familiar con su <strong>Link Secreto único</strong> (incluye a su Amigo Invisible + las cartas de Matheo, Lola, Bruno y Vitto).
+          El botón <strong>💬 Enviar WhatsApp</strong> abre directamente el WhatsApp de cada familiar con su <strong>Link Secreto único</strong>. Además, cada familiar y admin puede ver su propio Amigo Invisible entrando con su nombre en esta página.
         </p>
 
         <div style="background:white; padding:12px; border-radius:12px; margin-bottom:14px; border:1px solid #f59e0b;">
@@ -1068,7 +1218,7 @@
         </div>
 
         <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
-          <button type="button" class="btn-primary btn-red" onclick="runDraw()">🎲 Realizar sorteo ahora (11 participantes)</button>
+          <button type="button" id="btn-run-draw" class="btn-primary btn-red" onclick="runDraw()">🎲 Realizar sorteo de prueba (11 participantes)</button>
           <button type="button" id="btn-toggle-spoilers" class="btn-switch hidden" onclick="toggleSpoilers()">👁️ Revelar / Ocultar asignados</button>
         </div>
 
@@ -1080,7 +1230,7 @@
               <tr>
                 <th>Participante</th>
                 <th>Le regala a...</th>
-                <th>Acciones</th>
+                <th>WhatsApp</th>
               </tr>
             </thead>
             <tbody id="draw-results-tbody"></tbody>
@@ -1093,6 +1243,10 @@
 
 <script>
   var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEcQ1nfVC0rcu6Pa3c1dgIYFLvvmTZ0d7NDrhHARgPXNAhkTbW-ec40Tmvp5dBJAM/exec";
+  var ADMIN_PIN = "2326";
+
+  /* Cambiar a true cuando Tamara dé el OK final: al apretar "Realizar sorteo" quedará bloqueado para siempre */
+  var MODO_SORTEO_FINAL = false;
 
   var USERS = [
     { name: "Tamara", role: "admin", phone: "5491165154960" },
@@ -1118,20 +1272,16 @@
   function getDefaultKidsWishes() {
     return {
       "Matheo": [
-        { text: "Camiseta de fútbol / ropa deportiva (talle 16/S)", links: [], images: [] },
-        { text: "Auriculares inalámbricos o libro de ciencia ficción", links: [], images: [] }
+        { text: "Malla estilo surfer (talle M)", links: [], images: [] }
       ],
       "Lola": [
-        { text: "Set de marcadores pastel y block de dibujo", links: [], images: [] },
-        { text: "Juego de mesa o accesorio para el pelo", links: [], images: [] }
+        { text: "Camarita digital", links: [], images: [] }
       ],
       "Bruno": [
-        { text: "Camión de bomberos o autos de carrera", links: [], images: [] },
-        { text: "Rompecabezas de dinosaurios o bloques para armar", links: [], images: [] }
+        { text: "Bloques Magnéticos Magneti (colección Clarín)", links: [], images: [] }
       ],
       "Vitto": [
-        { text: "Pelota blanda o juguete musical con luces", links: [], images: [] },
-        { text: "Librito de tela / cuentos ilustrados de animales", links: [], images: [] }
+        { text: "Juguete para el agua (baño)", links: [], images: [] }
       ]
     };
   }
@@ -1164,10 +1314,20 @@
   var draftWishes = [];
   var spoilersVisible = false;
   var toastTimer = null;
+  var pinBuffer = "";
+  var ticketReturnMode = "home";
 
   function persistLocal() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function dismissAnyKeyboard() {
+    try {
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
     } catch (e) {}
   }
 
@@ -1229,6 +1389,16 @@
     }
   }
 
+  function findDrawPairForGiver(giverName) {
+    if (!state.drawPairs || !Array.isArray(state.drawPairs)) return null;
+    for (var i = 0; i < state.drawPairs.length; i++) {
+      if (state.drawPairs[i].giver === giverName) {
+        return state.drawPairs[i];
+      }
+    }
+    return null;
+  }
+
   /* --- SINCRONIZACIÓN CON GOOGLE SHEETS --- */
   function fetchStateFromSheet(callback) {
     if (!isCloudConfigured()) {
@@ -1245,7 +1415,7 @@
           if (data.wishesByKid && Object.keys(data.wishesByKid).length > 0) {
             state.wishesByKid = data.wishesByKid;
           }
-          state.drawPairs = data.drawPairs || null;
+          state.drawPairs = (data.drawPairs && data.drawPairs.length > 0) ? data.drawPairs : null;
           persistLocal();
           renderHomeKidsBoard();
           if (callback) callback(true);
@@ -1287,6 +1457,7 @@
   }
 
   function refreshFromSheet() {
+    dismissAnyKeyboard();
     fetchStateFromSheet(function (ok) {
       if (ok) {
         openAdminView();
@@ -1310,7 +1481,7 @@
       if (list.length === 0) {
         itemsHtml = "<div style='color:#6b7280; font-style:italic; margin-top:6px;'>Sin deseos cargados aún.</div>";
       } else {
-        itemsHtml = "<ol style='margin:8px 0 0; padding-left:22px; font-size:1.12rem;'>";
+        itemsHtml = "<ol style='margin:8px 0 0; padding-left:22px; font-size:1.08rem;'>";
         for (var j = 0; j < list.length; j++) {
           var w = list[j];
           var linksHtml = "";
@@ -1323,16 +1494,78 @@
         }
         itemsHtml += "</ol>";
       }
-      html += "<div class='home-kid-card'><div style='font-size:1.25rem; font-weight:900; color:#14532d;'>🧸 " + escapeHtml(kidName) + "</div>" + itemsHtml + "</div>";
+      html += "<div class='home-kid-card'><div style='font-size:1.2rem; font-weight:900; color:#14532d;'>🧸 " + escapeHtml(kidName) + "</div>" + itemsHtml + "</div>";
     }
     grid.innerHTML = html;
   }
 
+  function findUserByName(name) {
+    for (var i = 0; i < USERS.length; i++) {
+      if (USERS[i].name === name) return USERS[i];
+    }
+    return null;
+  }
+
+  /* --- TECLADO NUMÉRICO EN PANTALLA PARA ADMIN (SIN ABRIR TECLADO MÓVIL) --- */
+  function updatePinDotsUi() {
+    for (var i = 0; i < 4; i++) {
+      var box = document.getElementById("pin-dot-" + i);
+      if (!box) continue;
+      if (i < pinBuffer.length) {
+        box.textContent = "•";
+        box.classList.add("filled");
+      } else {
+        box.textContent = "";
+        box.classList.remove("filled");
+      }
+    }
+  }
+
+  function clearPinDigits() {
+    pinBuffer = "";
+    updatePinDotsUi();
+  }
+
+  function pressPinDigit(digit) {
+    dismissAnyKeyboard();
+    if (pinBuffer.length >= 4) return;
+    pinBuffer += String(digit);
+    updatePinDotsUi();
+    if (pinBuffer.length === 4) {
+      setTimeout(function () {
+        loginSelected();
+      }, 120);
+    }
+  }
+
+  function onUserSelectChange() {
+    dismissAnyKeyboard();
+    var sel = document.getElementById("user-select");
+    var pinBox = document.getElementById("admin-pin-box");
+    var mainBtn = document.getElementById("btn-login-submit");
+    clearPinDigits();
+    if (!sel || !pinBox) return;
+    var found = findUserByName(sel.value);
+    if (found && found.role === "admin") {
+      pinBox.classList.remove("hidden");
+      if (mainBtn) mainBtn.classList.add("hidden");
+    } else {
+      pinBox.classList.add("hidden");
+      if (mainBtn) mainBtn.classList.remove("hidden");
+    }
+  }
+
   function goHome() {
+    dismissAnyKeyboard();
     currentUser = null;
     editingTargetType = "user";
+    clearPinDigits();
     var sel = document.getElementById("user-select");
     if (sel) sel.value = "";
+    var pinBox = document.getElementById("admin-pin-box");
+    var mainBtn = document.getElementById("btn-login-submit");
+    if (pinBox) pinBox.classList.add("hidden");
+    if (mainBtn) mainBtn.classList.remove("hidden");
     document.getElementById("view-user").classList.add("hidden");
     document.getElementById("view-admin").classList.add("hidden");
     document.getElementById("view-ticket").classList.add("hidden");
@@ -1342,49 +1575,33 @@
   }
 
   function loginSelected() {
+    dismissAnyKeyboard();
     var sel = document.getElementById("user-select");
     var name = sel ? sel.value : "";
     if (!name) {
       showToast("⚠️ Por favor elegí tu nombre de la lista primero.", false);
-      if (sel) sel.focus();
       return;
     }
-    var found = null;
-    for (var i = 0; i < USERS.length; i++) {
-      if (USERS[i].name === name) {
-        found = USERS[i];
-        break;
-      }
-    }
-if (!found) return;
-    var oldPin = document.getElementById("inline-pin-wrap");
-    if (found.role !== "admin" && oldPin) oldPin.remove();
+    var found = findUserByName(name);
+    if (!found) return;
+
     if (found.role === "admin") {
-      var pinWrap = document.getElementById("inline-pin-wrap");
-      if (!pinWrap) {
-        pinWrap = document.createElement("div");
-        pinWrap.id = "inline-pin-wrap";
-        pinWrap.style.cssText = "max-width:480px;margin:0 auto 16px;background:#fef3c7;border:3px solid #d97706;border-radius:16px;padding:12px;";
-        pinWrap.innerHTML = "<label style='display:block;font-weight:900;color:#92400e;margin-bottom:8px;font-size:1.05rem;'>🔐 Ingresá la clave de Admin (4 números):</label><input type='password' id='inline-pin-val' inputmode='numeric' pattern='[0-9]*' maxlength='4' placeholder='••••' style='width:170px;height:52px;margin:0 auto;display:block;text-align:center;font-size:24px;font-weight:900;letter-spacing:6px;border:3px solid #b45309;border-radius:12px;background:#fff;'>";
-        var btn = document.getElementById("btn-login-submit");
-        btn.parentNode.insertBefore(pinWrap, btn);
-        var inp = document.getElementById("inline-pin-val");
-        inp.onkeydown = function(e) { if (e.key === "Enter") { inp.blur(); loginSelected(); } };
-        setTimeout(function() { inp.focus(); }, 80);
+      var pinBox = document.getElementById("admin-pin-box");
+      var mainBtn = document.getElementById("btn-login-submit");
+      if (pinBox) pinBox.classList.remove("hidden");
+      if (mainBtn) mainBtn.classList.add("hidden");
+      if (pinBuffer !== ADMIN_PIN) {
+        showToast("🔒 Clave incorrecta. Tocá los 4 números de Admin.", false);
+        clearPinDigits();
         return;
       }
-      var pinInp = document.getElementById("inline-pin-val");
-      if (!pinInp || pinInp.value.trim() !== "2326") {
-        showToast("🔒 Ingresá el PIN de 4 números (2326) y tocá Entrar.", false);
-        if (pinInp) { pinInp.value = ""; pinInp.focus(); }
-        return;
-      }
-      pinInp.blur();
-      pinWrap.remove();
+      clearPinDigits();
     }
+
     currentUser = found;
 
     var proceed = function () {
+      dismissAnyKeyboard();
       document.getElementById("view-login").classList.add("hidden");
       document.getElementById("view-ticket").classList.add("hidden");
       if (currentUser.role === "admin") {
@@ -1403,6 +1620,7 @@ if (!found) return;
   }
 
   function handleBackFromUserView() {
+    dismissAnyKeyboard();
     if (editingTargetType === "kid") {
       editingTargetType = "user";
       openAdminView();
@@ -1413,23 +1631,96 @@ if (!found) return;
       openAdminView();
       return;
     }
+    if (currentUser && currentUser.role === "admin" && targetUser === currentUser.name) {
+      openAdminView();
+      return;
+    }
     goHome();
   }
 
+  function renderUserSecretSantaBanner(targetName, isAdminHelping) {
+    var box = document.getElementById("user-secret-santa-area");
+    if (!box) return;
+    if (isAdminHelping || editingTargetType === "kid") {
+      box.innerHTML = "";
+      return;
+    }
+
+    var myPair = findDrawPairForGiver(targetName);
+    if (myPair) {
+      box.innerHTML =
+        "<div class='my-secret-santa-card'>" +
+          "<h3>🎅 ¡Ya se realizó el sorteo!</h3>" +
+          "<p>Tu Amigo Invisible ya está asignado y guardado. Tocá el botón de abajo para ver a quién te tocó regalar, sus deseos y los de los chicos:</p>" +
+          "<button type='button' class='btn-primary' style='width:100%; max-width:400px;' onclick=\"openMySecretSantaForUser('" + escapeHtml(targetName) + "')\">🎁 Ver mi Amigo Invisible y sus deseos</button>" +
+        "</div>";
+    } else {
+      box.innerHTML =
+        "<div class='my-secret-santa-pending'>" +
+          "⏳ <strong>Sorteo pendiente:</strong> Cuando todos completen su carta y se realice el sorteo, vas a poder ver acá mismo a tu Amigo Invisible y sus deseos." +
+        "</div>";
+    }
+  }
+
+  function openMySecretSantaForUser(giverName) {
+    dismissAnyKeyboard();
+    var pair = findDrawPairForGiver(giverName);
+    if (!pair) {
+      showToast("⏳ Todavía no se realizó el sorteo.", false);
+      return;
+    }
+    ticketReturnMode = (currentUser && currentUser.role === "admin") ? "admin" : "user";
+    var fullWishes = state.wishesByUser[pair.receiver] || [];
+    var fullKids = state.wishesByKid || getDefaultKidsWishes();
+    openTicketView({
+      giver: pair.giver,
+      receiver: pair.receiver,
+      wishes: fullWishes,
+      kidsWishes: fullKids
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function openMySecretSantaFromAdmin() {
+    dismissAnyKeyboard();
+    if (!currentUser) return;
+    var pair = findDrawPairForGiver(currentUser.name);
+    if (!pair) {
+      showToast("⏳ Todavía no realizaste ningún sorteo. Tocá '🎲 Realizar sorteo' más abajo.", false);
+      return;
+    }
+    ticketReturnMode = "admin";
+    var fullWishes = state.wishesByUser[pair.receiver] || [];
+    var fullKids = state.wishesByKid || getDefaultKidsWishes();
+    openTicketView({
+      giver: pair.giver,
+      receiver: pair.receiver,
+      wishes: fullWishes,
+      kidsWishes: fullKids
+    });
+    window.scrollTo(0, 0);
+  }
+
   function openUserWishesView(targetName) {
+    dismissAnyKeyboard();
     editingTargetType = "user";
     document.getElementById("view-admin").classList.add("hidden");
     document.getElementById("view-login").classList.add("hidden");
+    document.getElementById("view-ticket").classList.add("hidden");
     document.getElementById("view-user").classList.remove("hidden");
     document.getElementById("view-user").setAttribute("data-target-user", targetName);
 
     var isAdminHelping = currentUser && currentUser.name !== targetName;
+    var isAdminOwnWishes = currentUser && currentUser.role === "admin" && currentUser.name === targetName;
+
     document.getElementById("user-greeting").textContent = isAdminHelping
       ? "✏️ Editando carta de: " + targetName
       : "🎄 ¡Hola, " + targetName + "!";
-    document.getElementById("btn-user-back").textContent = isAdminHelping
+    document.getElementById("btn-user-back").textContent = (isAdminHelping || isAdminOwnWishes)
       ? "⬅️ Volver al Panel Admin"
       : "🔄 Cambiar de persona";
+
+    renderUserSecretSantaBanner(targetName, isAdminHelping);
 
     var ruleEl = document.getElementById("form-rule-text");
     if (ruleEl) {
@@ -1475,12 +1766,14 @@ if (!found) return;
   }
 
   function openKidWishesEditor(kidName) {
+    dismissAnyKeyboard();
     editingTargetType = "kid";
     document.getElementById("view-admin").classList.add("hidden");
     document.getElementById("view-user").classList.remove("hidden");
     document.getElementById("view-user").setAttribute("data-target-user", kidName);
     document.getElementById("user-greeting").textContent = "🧸 Carta a Papá Noel de: " + kidName;
     document.getElementById("btn-user-back").textContent = "⬅️ Volver al Panel Admin";
+    renderUserSecretSantaBanner(kidName, true);
 
     var ruleEl = document.getElementById("form-rule-text");
     if (ruleEl) {
@@ -1539,11 +1832,10 @@ if (!found) return;
   }
 
   function confirmSingleWish(idx) {
+    dismissAnyKeyboard();
     syncDraftTextFromDom();
     if (!draftWishes[idx].text || !draftWishes[idx].text.trim()) {
       showToast("⚠️ Escribí qué te gustaría recibir en el Deseo #" + (idx + 1) + " antes de confirmar.", false);
-      var txtEl = document.getElementById("wish-text-input-" + idx);
-      if (txtEl) txtEl.focus();
       return;
     }
     draftWishes[idx].text = draftWishes[idx].text.trim();
@@ -1646,6 +1938,7 @@ if (!found) return;
   }
 
   function confirmImageUrl(wIdx) {
+    dismissAnyKeyboard();
     syncDraftTextFromDom();
     var input = document.getElementById("img-url-field-" + wIdx);
     if (input && input.value.trim() && draftWishes[wIdx].images.length < 3) {
@@ -1785,6 +2078,7 @@ if (!found) return;
   }
 
   function saveUserWishes() {
+    dismissAnyKeyboard();
     syncDraftTextFromDom();
     var targetName = document.getElementById("view-user").getAttribute("data-target-user");
     if (!targetName) return;
@@ -1845,10 +2139,16 @@ if (!found) return;
 
   /* --- PANEL ADMIN --- */
   function openAdminView() {
+    dismissAnyKeyboard();
+    if (!currentUser || currentUser.role !== "admin") {
+      goHome();
+      return;
+    }
     document.getElementById("view-user").classList.add("hidden");
     document.getElementById("view-login").classList.add("hidden");
+    document.getElementById("view-ticket").classList.add("hidden");
     document.getElementById("view-admin").classList.remove("hidden");
-    document.getElementById("admin-greeting").textContent = "👑 Panel Admin (" + (currentUser ? currentUser.name : "Admin") + ")";
+    document.getElementById("admin-greeting").textContent = "👑 Panel Admin (" + currentUser.name + ")";
 
     var badge = document.getElementById("sync-status-badge");
     if (badge) {
@@ -1882,9 +2182,27 @@ if (!found) return;
 
     document.getElementById("progress-count").textContent = readyCount + "/" + USERS.length;
     renderAdminKidsSection();
+    updateDrawButtonState();
 
-    if (state.drawPairs) {
+    if (state.drawPairs && state.drawPairs.length > 0) {
       renderDrawResults();
+    }
+  }
+
+  function updateDrawButtonState() {
+    var btn = document.getElementById("btn-run-draw");
+    if (!btn) return;
+    if (MODO_SORTEO_FINAL) {
+      if (state.drawPairs && state.drawPairs.length > 0) {
+        btn.textContent = "🔒 Sorteo definitivo ya realizado y bloqueado";
+        btn.disabled = true;
+      } else {
+        btn.textContent = "🎲 Realizar sorteo DEFINITIVO (1 sola vez)";
+        btn.disabled = false;
+      }
+    } else {
+      btn.textContent = "🎲 Realizar sorteo de prueba (11 participantes)";
+      btn.disabled = false;
     }
   }
 
@@ -1910,7 +2228,7 @@ if (!found) return;
       html +=
         "<div class='kid-admin-card'>" +
           "<div class='kid-admin-card-header'>" +
-            "<strong style='font-size:1.15rem; color:#14532d;'>🧸 " + escapeHtml(kidName) + " (" + list.length + "/5 deseos)</strong>" +
+            "<strong style='font-size:1.12rem; color:#14532d;'>🧸 " + escapeHtml(kidName) + " (" + list.length + " deseo(s))</strong>" +
             "<button type='button' class='btn-mini add' onclick=\"openKidWishesEditor('" + escapeHtml(kidName) + "')\">✏️ Editar</button>" +
           "</div>" +
           listHtml +
@@ -1923,10 +2241,23 @@ if (!found) return;
     if (currentUser) openUserWishesView(currentUser.name);
   }
 
-  /* Sorteo cíclico cerrado (11 participantes) */
+  /* Sorteo cíclico cerrado (11 participantes) con bloqueo Cristian -> Lule */
   function runDraw() {
-    if (state.drawPairs && !confirm("Ya hay un sorteo guardado. ¿Querés volver a sortear y reemplazar el anterior?")) {
+    dismissAnyKeyboard();
+    if (MODO_SORTEO_FINAL && state.drawPairs && state.drawPairs.length > 0) {
+      showToast("🔒 El sorteo definitivo ya fue realizado y está bloqueado.", false);
+      updateDrawButtonState();
       return;
+    }
+
+    if (MODO_SORTEO_FINAL) {
+      if (!confirm("⚠️ ATENCIÓN: Vas a realizar el SORTEO DEFINITIVO. Una vez hecho, quedará bloqueado para siempre y nadie podrá volver a sortear. ¿Confirmás?")) {
+        return;
+      }
+    } else if (state.drawPairs && state.drawPairs.length > 0) {
+      if (!confirm("Ya hay un sorteo de prueba guardado. ¿Querés volver a sortear y reemplazarlo?")) {
+        return;
+      }
     }
 
     var pool = USERS.slice();
@@ -1974,10 +2305,13 @@ if (!found) return;
       state.drawPairs = ordered;
       spoilersVisible = false;
       persistLocal();
+      updateDrawButtonState();
       renderDrawResults();
 
       var banner = document.getElementById("draw-status-banner");
-      banner.textContent = "✅ ¡Sorteo guardado con éxito (11 participantes, ciclo cerrado)! Tocá '💬 Enviar WhatsApp' en cada fila para mandar su link secreto.";
+      banner.textContent = MODO_SORTEO_FINAL
+        ? "🔒 ¡Sorteo DEFINITIVO guardado y bloqueado! Cada familiar ya puede ver a su Amigo Invisible."
+        : "✅ ¡Sorteo guardado con éxito (11 participantes)! Tocá '🎅 Mi Amigo Invisible' arriba para ver el tuyo o enviá los WhatsApp.";
       banner.classList.remove("hidden");
       showToast("✅ ¡Sorteo realizado y guardado!", true);
     });
@@ -2026,7 +2360,7 @@ if (!found) return;
     if (proto === "file:") {
       return window.location.href.split("#")[0].split("?")[0];
     }
-    return "https://tu-usuario.github.io/amigo-invisible-2026/";
+    return "https://tamaraltassopuente-svg.github.io/amigo-invisible-2026/";
   }
 
   function buildSecretLinkUrl(pair) {
@@ -2077,25 +2411,23 @@ if (!found) return;
     document.body.removeChild(ta);
   }
 
-  function openSecretTicketInApp(idx) {
-    var pair = state.drawPairs[idx];
-    if (!pair) return;
-    var fullWishes = state.wishesByUser[pair.receiver] || [];
-    var fullKids = state.wishesByKid || getDefaultKidsWishes();
-    openTicketView({
-      giver: pair.giver,
-      receiver: pair.receiver,
-      wishes: fullWishes,
-      kidsWishes: fullKids
-    });
-    window.scrollTo(0, 0);
-  }
-
   function openTicketView(ticketData) {
+    dismissAnyKeyboard();
     document.getElementById("view-login").classList.add("hidden");
     document.getElementById("view-user").classList.add("hidden");
     document.getElementById("view-admin").classList.add("hidden");
     document.getElementById("view-ticket").classList.remove("hidden");
+
+    var backBtn = document.getElementById("btn-ticket-back");
+    if (backBtn) {
+      if (ticketReturnMode === "admin") {
+        backBtn.textContent = "⬅️ Volver al Panel Admin";
+      } else if (ticketReturnMode === "user") {
+        backBtn.textContent = "⬅️ Volver a mi carta";
+      } else {
+        backBtn.textContent = "⬅️ Ir a la pantalla principal";
+      }
+    }
 
     document.getElementById("ticket-giver-name").textContent = ticketData.giver;
     document.getElementById("ticket-receiver-name").textContent = "🎁 " + ticketData.receiver;
@@ -2111,7 +2443,7 @@ if (!found) return;
         var lBtns = "";
         if (w.links && w.links.length > 0) {
           for (var j = 0; j < w.links.length; j++) {
-            lBtns += "<div><a class='ticket-link-btn' href='" + escapeHtml(w.links[j]) + "' target='_blank' rel='noopener noreferrer'>🔗 Abrir link de referencia (" + escapeHtml(w.links[j]) + ")</a></div>";
+            lBtns += "<div><a class='ticket-link-btn' href='" + escapeHtml(w.links[j]) + "' target='_blank' rel='noopener noreferrer'>🔗 Abrir link de referencia</a></div>";
           }
         }
         var pImgs = "";
@@ -2122,7 +2454,7 @@ if (!found) return;
           }
           pImgs += "</div>";
         }
-        wHtml += "<div class='ticket-wish-item'><div style='font-size:1.25rem; font-weight:800; color:#7f1d1d;'>" + (i + 1) + ". " + escapeHtml(w.text) + "</div>" + lBtns + pImgs + "</div>";
+        wHtml += "<div class='ticket-wish-item'><div style='font-size:1.2rem; font-weight:800; color:#7f1d1d;'>" + (i + 1) + ". " + escapeHtml(w.text) + "</div>" + lBtns + pImgs + "</div>";
       }
       listEl.innerHTML = wHtml;
     }
@@ -2144,15 +2476,30 @@ if (!found) return;
         innerOl += "<li><strong>" + escapeHtml(kwList[m].text) + "</strong>" + kLinks + "</li>";
       }
       innerOl += "</ol>";
-      kHtml += "<div class='ticket-kid-card'><strong style='font-size:1.15rem; color:#14532d;'>🧸 " + escapeHtml(kidName) + ":</strong>" + innerOl + "</div>";
+      kHtml += "<div class='ticket-kid-card'><strong style='font-size:1.12rem; color:#14532d;'>🧸 " + escapeHtml(kidName) + ":</strong>" + innerOl + "</div>";
     }
     kidsContainer.innerHTML = kHtml;
   }
 
   function exitTicketView() {
+    dismissAnyKeyboard();
     try {
       if (window.location.hash) window.location.hash = "";
     } catch (e) {}
+
+    if (ticketReturnMode === "admin" && currentUser && currentUser.role === "admin") {
+      ticketReturnMode = "home";
+      openAdminView();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (ticketReturnMode === "user" && currentUser) {
+      ticketReturnMode = "home";
+      openUserWishesView(currentUser.name);
+      window.scrollTo(0, 0);
+      return;
+    }
+    ticketReturnMode = "home";
     goHome();
   }
 
@@ -2184,7 +2531,6 @@ if (!found) return;
         "<td>" + (spoilersVisible ? "<strong>" + escapeHtml(pair.receiver) + "</strong>" : "<span class='spoiler-mask'>••••••</span>") + "</td>" +
         "<td>" +
           "<a class='wa-btn' href='" + waUrl + "' target='_blank' rel='noopener noreferrer'>💬 Enviar WhatsApp</a>" +
-          "<button type='button' class='sim-btn' onclick='openSecretTicketInApp(" + i + ")'>👁️ Ver pantalla secreta</button>" +
           "<button type='button' class='copy-btn' onclick='copySecretWaText(" + i + ")'>📋 Copiar</button>" +
         "</td>";
       tbody.appendChild(tr);
@@ -2196,6 +2542,7 @@ if (!found) return;
       var h = (window.location.hash || "").replace(/^#/, "");
       if (h.indexOf("s=") === 0 && isCloudConfigured()) {
         var shortToken = decodeURIComponent(h.slice(2));
+        ticketReturnMode = "home";
         setLoading(true, "🎁 Abriendo tu sobre secreto...");
         fetch(SCRIPT_URL + "?action=getTicket&token=" + encodeURIComponent(shortToken) + "&t=" + Date.now())
           .then(function (r) { return r.json(); })
@@ -2218,6 +2565,7 @@ if (!found) return;
         var token = h.slice(7);
         var data = decodeTicket(token);
         if (data && data.giver && data.receiver) {
+          ticketReturnMode = "home";
           openTicketView(data);
           return true;
         }
