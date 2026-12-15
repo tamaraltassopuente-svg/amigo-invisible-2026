@@ -1327,7 +1327,11 @@
         break;
       }
     }
-    if (!found) return;
+if (!found) return;
+    if (found.role === "admin" && prompt("🔐 Clave de Admin:") !== "2326") {
+      showToast("🔒 Clave incorrecta.", false);
+      return;
+    }
     currentUser = found;
 
     var proceed = function () {
