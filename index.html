@@ -115,7 +115,7 @@
     color: #14532d;
   }
 
-  /* Barra fija inferior de navegación rápida para Admin */
+  /* Barra fija inferior de navegación rápida (Admin y Usuarios) */
   .admin-fixed-dock {
     position: fixed;
     bottom: 0;
@@ -134,6 +134,10 @@
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 5px;
+  }
+
+  .user-dock-inner {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .dock-btn {
@@ -1195,6 +1199,20 @@
       </div>
     </div>
 
+    <!-- VISTA INTERNA: DESEOS DE LOS PEQUES PARA USUARIOS -->
+    <div id="view-user-kids" class="hidden">
+      <div class="top-user-strip">
+        <span class="saludo">🧸 Deseos de los Peques</span>
+        <button type="button" class="btn-switch" onclick="userNavTo('deseos')">⬅️ Volver a mi carta</button>
+      </div>
+      <div class="home-kids-board" style="margin-top:0;">
+        <div class="home-kids-rule-banner">
+          🎁 Regalo obligatorio o nada (pequeño presente, que no haya diferencias)
+        </div>
+        <div id="user-logged-kids-grid"></div>
+      </div>
+    </div>
+
     <!-- PASO 2: VISTA CARGA DE DESEOS Y ACCESO A MI AMIGO INVISIBLE -->
     <div id="view-user" class="hidden">
       <div class="top-user-strip">
@@ -1354,6 +1372,24 @@
   </div>
 </nav>
 
+<!-- BARRA FIJA INFERIOR CON LOS 3 BOTONES PARA USUARIOS -->
+<nav id="user-fixed-dock" class="admin-fixed-dock hidden" aria-label="Navegación rápida Usuario">
+  <div class="admin-fixed-dock-inner user-dock-inner">
+    <button type="button" id="udock-btn-deseos" class="dock-btn active" onclick="userNavTo('deseos')">
+      <span class="dock-ico">🎁</span>
+      <span>Mis Deseos</span>
+    </button>
+    <button type="button" id="udock-btn-peques" class="dock-btn" onclick="userNavTo('peques')">
+      <span class="dock-ico">🧸</span>
+      <span>Deseos Peques</span>
+    </button>
+    <button type="button" id="udock-btn-amigo" class="dock-btn" onclick="userNavTo('amigo')">
+      <span class="dock-ico">🎅</span>
+      <span>Amigo Invisible</span>
+    </button>
+  </div>
+</nav>
+
 <script>
   var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEcQ1nfVC0rcu6Pa3c1dgIYFLvvmTZ0d7NDrhHARgPXNAhkTbW-ec40Tmvp5dBJAM/exec";
   var ADMIN_PIN = "2326";
@@ -1493,28 +1529,48 @@
     el.className = "toast hidden";
   }
 
-  /* Control de la barra fija de Admin */
+  /* Control de la barra fija inferior (Admin o Usuario) */
   function updateAdminDockVisibility(activeTab) {
-    var dock = document.getElementById("admin-fixed-dock");
-    if (!dock) return;
+    var adminDock = document.getElementById("admin-fixed-dock");
+    var userDock = document.getElementById("user-fixed-dock");
+
     if (currentUser && currentUser.role === "admin") {
-      dock.classList.remove("hidden");
+      if (adminDock) adminDock.classList.remove("hidden");
+      if (userDock) userDock.classList.add("hidden");
       document.body.classList.add("has-admin-dock");
       if (activeTab) {
-        var ids = ["tablero", "peques", "sorteo", "deseos", "amigo"];
-        for (var i = 0; i < ids.length; i++) {
-          var btn = document.getElementById("dock-btn-" + ids[i]);
-          if (btn) {
-            if (ids[i] === activeTab) {
-              btn.classList.add("active");
+        var adminIds = ["tablero", "peques", "sorteo", "deseos", "amigo"];
+        for (var i = 0; i < adminIds.length; i++) {
+          var aBtn = document.getElementById("dock-btn-" + adminIds[i]);
+          if (aBtn) {
+            if (adminIds[i] === activeTab) {
+              aBtn.classList.add("active");
             } else {
-              btn.classList.remove("active");
+              aBtn.classList.remove("active");
+            }
+          }
+        }
+      }
+    } else if (currentUser && currentUser.role === "user") {
+      if (adminDock) adminDock.classList.add("hidden");
+      if (userDock) userDock.classList.remove("hidden");
+      document.body.classList.add("has-admin-dock");
+      if (activeTab) {
+        var userIds = ["deseos", "peques", "amigo"];
+        for (var j = 0; j < userIds.length; j++) {
+          var uBtn = document.getElementById("udock-btn-" + userIds[j]);
+          if (uBtn) {
+            if (userIds[j] === activeTab) {
+              uBtn.classList.add("active");
+            } else {
+              uBtn.classList.remove("active");
             }
           }
         }
       }
     } else {
-      dock.classList.add("hidden");
+      if (adminDock) adminDock.classList.add("hidden");
+      if (userDock) userDock.classList.add("hidden");
       document.body.classList.remove("has-admin-dock");
     }
   }
@@ -1543,6 +1599,46 @@
       scrollToAdminSection("admin-sec-peques");
     } else if (tab === "sorteo") {
       scrollToAdminSection("admin-sec-sorteo");
+    }
+  }
+
+  function userNavTo(tab) {
+    dismissAnyKeyboard();
+    if (!currentUser || currentUser.role !== "user") return;
+
+    if (tab === "deseos") {
+      document.getElementById("view-user-kids").classList.add("hidden");
+      openUserWishesView(currentUser.name);
+      updateAdminDockVisibility("deseos");
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (tab === "peques") {
+      renderHomeKidsBoard();
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("view-user").classList.add("hidden");
+      document.getElementById("view-admin").classList.add("hidden");
+      document.getElementById("view-ticket").classList.add("hidden");
+      document.getElementById("view-user-kids").classList.remove("hidden");
+      updateAdminDockVisibility("peques");
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (tab === "amigo") {
+      var pair = findDrawPairForGiver(currentUser.name, state.drawPairs);
+      if (!pair) {
+        document.getElementById("view-user-kids").classList.add("hidden");
+        openUserWishesView(currentUser.name);
+        updateAdminDockVisibility("deseos");
+        showToast("⏳ Todavía no se realizó el sorteo oficial. Te avisamos apenas esté listo.", false);
+        return;
+      }
+      document.getElementById("view-user-kids").classList.add("hidden");
+      openMySecretSantaForUser(currentUser.name);
+      updateAdminDockVisibility("amigo");
+      window.scrollTo(0, 0);
     }
   }
 
@@ -1673,7 +1769,8 @@
 
   function renderHomeKidsBoard() {
     var grid = document.getElementById("home-kids-grid");
-    if (!grid) return;
+    var loggedGrid = document.getElementById("user-logged-kids-grid");
+    if (!grid && !loggedGrid) return;
     if (!state.wishesByKid) state.wishesByKid = getDefaultKidsWishes();
 
     var html = "";
@@ -1699,7 +1796,8 @@
       }
       html += "<div class='home-kid-card'><div style='font-size:1.2rem; font-weight:900; color:#14532d;'>🧸 " + escapeHtml(kidName) + "</div>" + itemsHtml + "</div>";
     }
-    grid.innerHTML = html;
+    if (grid) grid.innerHTML = html;
+    if (loggedGrid) loggedGrid.innerHTML = html;
   }
 
   function findUserByName(name) {
@@ -1709,7 +1807,7 @@
     return null;
   }
 
-  /* --- TECLADO NUMÉRICO EN PANTALLA PARA ADMIN (SIN DOBLE DISPARO) --- */
+  /* --- TECLADO NUMÉRICO EN PANTALLA PARA ADMIN --- */
   function updatePinDotsUi() {
     for (var i = 0; i < 4; i++) {
       var box = document.getElementById("pin-dot-" + i);
@@ -1794,6 +1892,7 @@
     if (pinBox) pinBox.classList.add("hidden");
     if (mainBtn) mainBtn.classList.remove("hidden");
     document.getElementById("view-user").classList.add("hidden");
+    document.getElementById("view-user-kids").classList.add("hidden");
     document.getElementById("view-admin").classList.add("hidden");
     document.getElementById("view-ticket").classList.add("hidden");
     renderHomeKidsBoard();
@@ -1838,10 +1937,10 @@
       dismissAnyKeyboard();
       document.getElementById("view-login").classList.add("hidden");
       document.getElementById("view-ticket").classList.add("hidden");
+      document.getElementById("view-user-kids").classList.add("hidden");
       if (currentUser.role === "admin") {
         openAdminView();
       } else {
-        updateAdminDockVisibility(null);
         openUserWishesView(currentUser.name);
       }
       window.scrollTo(0, 0);
@@ -1910,6 +2009,8 @@
     });
     if (currentUser && currentUser.role === "admin") {
       updateAdminDockVisibility("amigo");
+    } else if (currentUser && currentUser.role === "user") {
+      updateAdminDockVisibility("amigo");
     }
     window.scrollTo(0, 0);
   }
@@ -1948,6 +2049,7 @@
     document.getElementById("view-admin").classList.add("hidden");
     document.getElementById("view-login").classList.add("hidden");
     document.getElementById("view-ticket").classList.add("hidden");
+    document.getElementById("view-user-kids").classList.add("hidden");
     document.getElementById("view-user").classList.remove("hidden");
     document.getElementById("view-user").setAttribute("data-target-user", targetName);
 
@@ -1956,6 +2058,8 @@
 
     if (currentUser && currentUser.role === "admin") {
       updateAdminDockVisibility(isAdminOwnWishes ? "deseos" : "tablero");
+    } else if (currentUser && currentUser.role === "user") {
+      updateAdminDockVisibility("deseos");
     }
 
     document.getElementById("user-greeting").textContent = isAdminHelping
@@ -2014,6 +2118,7 @@
     dismissAnyKeyboard();
     editingTargetType = "kid";
     document.getElementById("view-admin").classList.add("hidden");
+    document.getElementById("view-user-kids").classList.add("hidden");
     document.getElementById("view-user").classList.remove("hidden");
     document.getElementById("view-user").setAttribute("data-target-user", kidName);
     document.getElementById("user-greeting").textContent = "🧸 Carta a Papá Noel de: " + kidName;
@@ -2391,6 +2496,7 @@
       return;
     }
     document.getElementById("view-user").classList.add("hidden");
+    document.getElementById("view-user-kids").classList.add("hidden");
     document.getElementById("view-login").classList.add("hidden");
     document.getElementById("view-ticket").classList.add("hidden");
     document.getElementById("view-admin").classList.remove("hidden");
@@ -2669,8 +2775,12 @@
 
   function buildSecretLinkUrl(pair, isPreviewOnly) {
     var base = getBaseAppUrl();
-    if (!isPreviewOnly && isCloudConfigured() && pair.token) {
-      return base + "#s=" + encodeURIComponent(pair.token);
+    if (!isPreviewOnly && isCloudConfigured()) {
+      if (pair.token) {
+        return base + "#s=" + encodeURIComponent(pair.token);
+      }
+      var shortGiver = btoa(unescape(encodeURIComponent(pair.giver)));
+      return base + "#g=" + encodeURIComponent(shortGiver);
     }
     var token = encodeTicket(buildTicketPayload(pair.giver, pair.receiver));
     return base + "#ticket=" + token;
@@ -2738,8 +2848,12 @@
     dismissAnyKeyboard();
     document.getElementById("view-login").classList.add("hidden");
     document.getElementById("view-user").classList.add("hidden");
+    document.getElementById("view-user-kids").classList.add("hidden");
     document.getElementById("view-admin").classList.add("hidden");
     document.getElementById("view-ticket").classList.remove("hidden");
+    if (currentUser && currentUser.role === "user") {
+      updateAdminDockVisibility("amigo");
+    }
 
     var backBtn = document.getElementById("btn-ticket-back");
     if (backBtn) {
@@ -2894,6 +3008,25 @@
             setLoading(false);
             showToast("⚠️ Error de conexión al abrir tu sobre secreto.", false);
           });
+        return true;
+      }
+      if (h.indexOf("g=") === 0) {
+        var giverName = decodeURIComponent(escape(atob(decodeURIComponent(h.slice(2)))));
+        ticketReturnMode = "home";
+        fetchStateFromSheet(function () {
+          var pair = findDrawPairForGiver(giverName, state.drawPairs);
+          if (pair) {
+            openTicketView({
+              giver: pair.giver,
+              receiver: pair.receiver,
+              wishes: state.wishesByUser[pair.receiver] || [],
+              kidsWishes: state.wishesByKid || getDefaultKidsWishes()
+            });
+          } else {
+            showToast("⚠️ No se encontró un sorteo oficial activo para este link.", false);
+            goHome();
+          }
+        });
         return true;
       }
       if (h.indexOf("ticket=") === 0) {
