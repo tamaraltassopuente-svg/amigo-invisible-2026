@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Amigo Invisible Navideño 2026</title>
+<style>
+  :root {
+    --rojo: #991b1b;
+    --rojo-vivo: #b91c1c;
+    --rojo-oscuro: #680f0f;
+    --verde-pino: #052e16;
+    --verde-bosque: #14532d;
+    --verde-claro: #166534;
+    --dorado: #f59e0b;
+    --dorado-claro: #fef08a;
+    --crema: #fffbeb;
+    --texto: #1f2937;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 10px;
+    background-color: #052e16;
+    background-image: radial-gradient(circle at top, #14532d 0%, #052e16 100%);
+    color: var(--texto);
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    background-color: #fffbeb;
+    border-radius: 24px;
+    border: 4px solid #f59e0b;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+
+  header {
+    background: linear-gradient(160deg, #b91c1c 0%, #991b1b 60%, #680f0f 100%);
+    color: #ffffff;
+    padding: 20px 14px;
+    text-align: center;
+    border-bottom: 5px solid #fbbf24;
+  }
+
+  .garland-strip {
+    font-size: 1.3rem;
+    letter-spacing: 5px;
+    margin-bottom: 6px;
+  }
+
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #fef08a;
+    letter-spacing: 0.8px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  header p {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fffbeb;
+  }
+
+  .content {
+    padding: 18px 14px 28px;
+  }
+
+  .loading-bar {
+    background-color: #dbeafe;
+    border: 2px solid #2563eb;
+    color: #1e3a8a;
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .toast {
+    background-color: #fee2e2;
+    border: 3px solid #dc2626;
+    color: #7f1d1d;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .toast.success {
+    background-color: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+
+  /* Tarjeta Flyer Navideño */
+  .flyer-card {
+    background: linear-gradient(175deg, #881313 0%, #5c0b0b 100%);
+    border: 3px solid #fbbf24;
+    border-radius: 22px;
+    padding: 20px 14px;
+    margin-bottom: 20px;
+    color: #fef9c3;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(104, 15, 15, 0.35);
+  }
+
+  .flyer-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #fef08a;
+    letter-spacing: 3px;
+    margin: 0 0 10px;
+  }
+
+  .flyer-pill {
+    display: inline-block;
+    background-color: #4d7c0f;
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 1.1rem;
+    padding: 7px 20px;
+    border-radius: 999px;
+    border: 2px solid #bef264;
+    margin: 4px 0 10px;
+  }
+
+  .flyer-text {
+    font-size: 1.2rem;
+    line-height: 1.45;
+    margin: 6px 0;
+    color: #fef3c7;
+    font-weight: 600;
+  }
+
+  .flyer-budget {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #fde047;
+    margin: 10px 0 14px;
+  }
+
+  .flyer-divider {
+    border: 0;
+    height: 2px;
+    background-color: #fbbf24;
+    opacity: 0.6;
+    margin: 14px 0;
+  }
+
+  /* Acordeón nativo <details> para los deseos de los chicos */
+  details.kids-accordion {
+    margin: 8px 0 10px;
+    text-align: center;
+  }
+
+  details.kids-accordion > summary {
+    list-style: none;
+    display: inline-block;
+    background: linear-gradient(135deg, #65a30d 0%, #4d7c0f 100%);
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 1.15rem;
+    padding: 14px 20px;
+    border-radius: 999px;
+    border: 3px solid #fef08a;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  details.kids-accordion > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.kids-accordion[open] > summary {
+    background: linear-gradient(135deg, #84cc16 0%, #65a30d 100%);
+    margin-bottom: 14px;
+  }
+
+  .home-kids-board {
+    background-color: #f7fee7;
+    border: 3px solid #bef264;
+    border-radius: 18px;
+    padding: 16px 14px;
+    text-align: left;
+    color: #1f2937;
+    margin-top: 8px;
+  }
+
+  .home-kids-rule-banner {
+    background-color: #fef08a;
+    border: 2px solid #ca8a04;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-weight: 800;
+    color: #713f12;
+    font-size: 1.05rem;
+  }
+
+  .home-kid-card {
+    background-color: #ffffff;
+    border: 2px solid #bef264;
+    border-left: 6px solid #65a30d;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+
+  .flyer-kids-rule {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 10px 0 4px;
+  }
+
+  .flyer-kids-sub {
+    font-size: 1.1rem;
+    color: #fde68a;
+    font-style: italic;
+    margin: 0 0 6px;
+  }
+
+  /* Bloque Extra Grande de Login para Adultos Mayores */
+  .login-card-panel {
+    background-color: #ffffff;
+    border: 4px solid #14532d;
+    border-radius: 22px;
+    padding: 24px 16px;
+    box-shadow: 0 10px 24px rgba(20, 83, 45, 0.16);
+    text-align: center;
+  }
+
+  .login-card-panel h2 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    font-weight: 900;
+    color: #14532d;
+  }
+
+  .login-card-panel p {
+    margin: 0 0 18px;
+    font-size: 21px;
+    font-weight: 600;
+    color: #1f2937;
+    line-height: 1.4;
+  }
+
+  .big-select {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: 66px;
+    margin: 0 auto 18px;
+    padding: 14px 18px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    background-color: #ffffff;
+    border: 3px solid #14532d;
+    border-radius: 16px;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, #166534 0%, #14532d 100%);
+    color: #ffffff;
+    border: 3px solid #fbbf24;
+    border-radius: 18px;
+    padding: 16px 24px;
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(20, 83, 45, 0.35);
+    text-align: center;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .btn-full-login {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    min-height: 66px;
+    margin: 0 auto;
+  }
+
+  .btn-red {
+    background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+    border-color: #fde047;
+  }
+
+  .btn-blue {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    border-color: #bae6fd;
+  }
+
+  /* Barra Superior de Usuario */
+  .top-user-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: #ffffff;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 2px solid #f59e0b;
+    margin-bottom: 18px;
+  }
+
+  .top-user-strip .saludo {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #14532d;
+  }
+
+  .btn-switch {
+    background-color: #f3f4f6;
+    color: #1f2937;
+    border: 2px solid #9ca3af;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Cartel Reglas en Formulario */
+  .important-rule-box {
+    background-color: #fef08a;
+    border: 3px solid #ca8a04;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 18px;
+    color: #713f12;
+  }
+
+  .important-rule-box .rule-title {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 900;
+    margin-bottom: 6px;
+    color: #991b1b;
+  }
+
+  .important-rule-box p {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .important-rule-box .rule-sub {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  /* Tarjetas de Deseos Progresivas y Colapsables */
+  .wish-card {
+    background-color: #ffffff;
+    border: 3px solid #14532d;
+    border-radius: 20px;
+    padding: 18px 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  .wish-card-collapsed {
+    background-color: #f0fdf4;
+    border: 3px solid #16a34a;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .collapsed-title {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: #14532d;
+  }
+
+  .collapsed-meta {
+    font-size: 0.98rem;
+    color: #166534;
+    margin-top: 4px;
+  }
+
+  .wish-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .wish-title {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #991b1b;
+  }
+
+  .badge-req {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .badge-opt {
+    background-color: #e5e7eb;
+    color: #374151;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  label.field-label {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: #111827;
+  }
+
+  input[type="text"], input[type="url"] {
+    width: 100%;
+    font-size: 1.15rem;
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid #6b7280;
+    margin-bottom: 12px;
+    background-color: #f9fafb;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #14532d;
+    background-color: #ffffff;
+  }
+
+  .opt-section {
+    background-color: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 14px;
+    padding: 12px;
+    margin-top: 8px;
+  }
+
+  .opt-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+
+  .opt-row input {
+    margin-bottom: 0;
+  }
+
+  .btn-mini {
+    background-color: #e5e7eb;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    color: #1f2937;
+  }
+
+  .btn-mini.add {
+    background-color: #dbeafe;
+    color: #1e40af;
+  }
+
+  .btn-mini.del {
+    background-color: #fee2e2;
+    color: #991b1b;
+  }
+
+  .img-preview-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .img-thumb {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #cbd5e1;
+  }
+
+  .img-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .img-thumb button {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background-color: #b91c1c;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .next-wish-prompt {
+    background-color: #eff6ff;
+    border: 3px solid #2563eb;
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  .next-wish-prompt h4 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    color: #1e3a8a;
+  }
+
+  .next-wish-prompt p {
+    margin: 0 0 14px;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .next-wish-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .next-wish-actions button {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  /* Cartel Confirmación Post-Guardado */
+  .saved-banner {
+    background-color: #dcfce7;
+    border: 3px solid #16a34a;
+    border-radius: 20px;
+    padding: 22px 16px;
+    text-align: center;
+  }
+
+  .saved-banner h3 {
+    margin: 0 0 12px;
+    font-size: 1.65rem;
+    color: #14532d;
+  }
+
+  .notice-box {
+    background-color: #ffffff;
+    border: 2px solid #86efac;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 12px 0 18px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #1f2937;
+  }
+
+  .saved-list-preview {
+    text-align: left;
+    background-color: #f0fdf4;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    font-size: 1.15rem;
+  }
+
+  /* Panel Admin */
+  .sync-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  .sync-badge.online {
+    background-color: #dcfce7;
+    color: #14532d;
+    border: 2px solid #16a34a;
+  }
+
+  .sync-badge.offline {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 2px solid #f59e0b;
+  }
+
+  .admin-card {
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 16px 12px;
+    border: 2px solid #d1d5db;
+    margin-bottom: 18px;
+    overflow-x: auto;
+  }
+
+  .admin-card h3 {
+    margin-top: 0;
+    font-size: 1.35rem;
+    color: #991b1b;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.05rem;
+  }
+
+  th, td {
+    padding: 10px 6px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  th {
+    background-color: #f3f4f6;
+    font-weight: 800;
+  }
+
+  .status-ok {
+    color: #15803d;
+    font-weight: 800;
+  }
+
+  .status-pending {
+    color: #b45309;
+    font-weight: 800;
+  }
+
+  .kid-admin-card {
+    background-color: #ffffff;
+    border: 2px solid #bef264;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+
+  .kid-admin-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .draw-box {
+    background-color: #fef3c7;
+    border: 3px solid #d97706;
+    border-radius: 18px;
+    padding: 16px 12px;
+    overflow-x: auto;
+  }
+
+  .spoiler-mask {
+    font-family: monospace;
+    background-color: #1f2937;
+    color: #fbbf24;
+    padding: 5px 10px;
+    border-radius: 8px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    display: inline-block;
+  }
+
+  .wa-btn {
+    background-color: #16a34a;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1rem;
+    display: inline-block;
+    margin: 3px 4px 3px 0;
+  }
+
+  .sim-btn {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin: 3px 4px 3px 0;
+  }
+
+  .copy-btn {
+    background-color: #4b5563;
+    color: #ffffff;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin: 3px 0;
+  }
+
+  /* Vista Revelación de Ticket Secreto */
+  .ticket-reveal-box {
+    background-color: #ffffff;
+    border: 4px solid #dc2626;
+    border-radius: 22px;
+    padding: 22px 14px;
+    text-align: center;
+  }
+
+  .target-badge {
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    color: #fef08a;
+    font-size: 1.9rem;
+    font-weight: 900;
+    padding: 16px 20px;
+    border-radius: 18px;
+    margin: 14px 0;
+    border: 3px solid #f59e0b;
+  }
+
+  .ticket-wish-item {
+    background-color: #fffbeb;
+    border: 2px solid #fcd34d;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    text-align: left;
+  }
+
+  .ticket-link-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 12px 16px;
+    background-color: #1d4ed8;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.05rem;
+    border-radius: 12px;
+    border: 2px solid #93c5fd;
+    word-break: break-all;
+  }
+
+  .ticket-photos-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .ticket-photo-img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #f59e0b;
+  }
+
+  .ticket-kids-section {
+    margin-top: 22px;
+    background: linear-gradient(175deg, #881313 0%, #5c0b0b 100%);
+    border: 3px solid #fbbf24;
+    border-radius: 20px;
+    padding: 16px 14px;
+    text-align: left;
+    color: #fef9c3;
+  }
+
+  .ticket-kid-card {
+    background-color: #ffffff;
+    color: #1f2937;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-left: 5px solid #65a30d;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="garland-strip">🎄✨🎁🔔⭐🎁✨🎄</div>
+    <h1>REGALOS NAVIDEÑOS 2026</h1>
+    <p>🎅 Cartas a Papá Noel y Amigo Invisible Familiar 🎅</p>
+  </header>
+
+  <div class="content">
+    <div id="loading-bar" class="loading-bar hidden">⏳ Conectando con la planilla familiar...</div>
+    <div id="toast-msg" class="toast hidden"></div>
+
+    <!-- VISTA ESPECIAL: REVELACIÓN DE LINK SECRETO -->
+    <div id="view-ticket" class="hidden">
+      <div class="ticket-reveal-box">
+        <div style="font-size:1.35rem; font-weight:900; color:#7f1d1d;">
+          🎅 ¡Hola <span id="ticket-giver-name">...</span>! Este es tu Amigo Invisible
+        </div>
+        <p style="font-size:1.15rem; margin:10px 0 4px; color:#374151;">
+          🤫 Mensaje secreto y confidencial — En esta Navidad te tocó regalarle a:
+        </p>
+        <div class="target-badge" id="ticket-receiver-name">🎁 ...</div>
+        <p style="font-size:1.15rem; color:#374151; margin-bottom:18px;">
+          Valor sugerido: <strong>$30.000 a $40.000</strong>
+        </p>
+
+        <div style="text-align:left;">
+          <h3 style="color:#14532d; font-size:1.35rem; margin-bottom:10px;">📋 Su carta a Papá Noel:</h3>
+          <div id="ticket-wishes-list"></div>
+        </div>
+
+        <div class="ticket-kids-section">
+          <div style="text-align:center; margin-bottom:12px;">
+            <span class="flyer-pill" style="margin:0 0 8px;">MATHEO, LOLA, BRUNO, VITTO</span>
+            <div style="font-size:1.2rem; font-weight:900; color:#fef08a;">
+              REGALO OBLIGATORIO o NADA
+            </div>
+            <div style="font-size:1.05rem; color:#fde68a; font-style:italic;">
+              (pequeño presente 🎁, que no haya diferencias)
+            </div>
+          </div>
+          <div id="ticket-kids-list"></div>
+        </div>
+
+        <div style="margin-top:22px; padding-top:16px; border-top:2px dashed #e5e7eb;">
+          <button type="button" class="btn-switch" onclick="exitTicketView()">⬅️ Ir a la pantalla principal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 1: PANTALLA PRINCIPAL (HOME) -->
+    <div id="view-login">
+      <div class="flyer-card">
+        <div class="flyer-title">✨ R E G A L O S ✨</div>
+        <div class="flyer-pill">ADULTOS/AS</div>
+        <p class="flyer-text">
+          Escribile tu carta a Papá Noel:<br>
+          <strong>Hasta 5 deseos</strong> (mínimo 1 obligatorio, detallar talles o preferencias según corresponda).
+        </p>
+        <div class="flyer-budget">VALOR SUGERIDO: $30.000 a $40.000</div>
+
+        <hr class="flyer-divider">
+
+        <!-- Acordeón nativo HTML5 <details> para los deseos de los chicos -->
+        <details class="kids-accordion" id="home-kids-details">
+          <summary>🎁 MATHEO, LOLA, BRUNO, VITTO (Tocá acá para ver sus deseos)</summary>
+          <div class="home-kids-board">
+            <div class="home-kids-rule-banner">
+              🎁 Regalo obligatorio o nada (pequeño presente, que no haya diferencias)
+            </div>
+            <div id="home-kids-grid"></div>
+          </div>
+        </details>
+
+        <p class="flyer-kids-rule">REGALO OBLIGATORIO o NADA</p>
+        <p class="flyer-kids-sub">(pequeño presente 🎁, que no haya diferencias)</p>
+      </div>
+
+      <div class="login-card-panel">
+        <h2>¡Hola! ¿Quién sos?</h2>
+        <p>Elegí tu nombre de la lista para escribir tu carta a Papá Noel:</p>
+        <select id="user-select" class="big-select" aria-label="Elegí tu nombre">
+          <option value="" selected>-- Elegí tu nombre acá --</option>
+          <option value="Tamara">Tamara (Admin)</option>
+          <option value="Cristian Gustavo">Cristian Gustavo (Admin)</option>
+          <option value="María Ángeles">María Ángeles</option>
+          <option value="Dafne">Dafne</option>
+          <option value="Norma">Norma</option>
+          <option value="Walter">Walter</option>
+          <option value="Martin">Martin</option>
+          <option value="Lule">Lule</option>
+          <option value="Hugo">Hugo</option>
+          <option value="Matias">Matias</option>
+          <option value="Emilio">Emilio</option>
+        </select>
+        <button type="button" id="btn-login-submit" class="btn-primary btn-full-login" onclick="loginSelected()">
+          Entrar a mi carta 🎁
+        </button>
+      </div>
+    </div>
+
+    <!-- PASO 2: VISTA CARGA DE DESEOS (ADULTOS O NIÑOS) -->
+    <div id="view-user" class="hidden">
+      <div class="top-user-strip">
+        <span class="saludo" id="user-greeting">Hola!</span>
+        <button type="button" class="btn-switch" id="btn-user-back" onclick="handleBackFromUserView()">🔄 Cambiar de persona</button>
+      </div>
+
+      <div id="user-saved-state" class="saved-banner hidden">
+        <h3>✅ ¡Tus deseos quedaron guardados!</h3>
+        <div class="notice-box">
+          🎄 <strong>Cuando estén todos los deseos cargados se hace el sorteo.</strong><br><br>
+          📲 Te va a llegar un <strong>WhatsApp de Cristian o Tamara</strong> con los deseos de tu amigo invisible y la carta de los chicos.<br>
+          <span style="font-size:1.05rem; color:#15803d; display:block; margin-top:8px;">
+            🤫 <em>Tranquilo/a: los admins tampoco sabrán a quién le tocó cada uno (cero spoilers).</em>
+          </span>
+        </div>
+
+        <div class="saved-list-preview">
+          <strong>Tus deseos guardados:</strong>
+          <ol id="saved-wishes-ol" style="margin:8px 0 0; padding-left:20px;"></ol>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="enableEditMode()">✏️ Editar o agregar más deseos</button>
+      </div>
+
+      <div id="user-form-state">
+        <div class="important-rule-box">
+          <span class="rule-title">📌 ¡LEER ANTES DE EMPEZAR!</span>
+          <p id="form-rule-text">
+            Podés cargar <span style="text-decoration: underline;">hasta 5 deseos</span>. Solo el <strong>DESEO #1 es obligatorio</strong> (detallá talles, color o preferencia según corresponda).
+          </p>
+          <span class="rule-sub">
+            💡 Completá un deseo y tocá <strong>"✅ Listo este deseo"</strong> para confirmarlo y decidir si querés agregar otro.
+          </span>
+        </div>
+
+        <div id="wishes-container"></div>
+
+        <div id="next-wish-prompt-box" class="next-wish-prompt hidden">
+          <h4 id="next-wish-title">✅ ¡Deseo guardado!</h4>
+          <p id="next-wish-subtitle">¿Querés agregar otro deseo? (Hasta 5 deseos)</p>
+          <div class="next-wish-actions">
+            <button type="button" id="btn-add-next-wish" class="btn-primary btn-blue" onclick="addNextCollapsedWish()">
+              ➕ Sí, agregar Deseo #2
+            </button>
+            <button type="button" id="btn-save-main" class="btn-primary btn-red" onclick="saveUserWishes()">
+              💾 No, guardar mi carta ahora
+            </button>
+          </div>
+        </div>
+
+        <div id="fallback-save-bar" class="hidden" style="text-align:center; margin-top:20px;">
+          <button type="button" id="btn-save-fallback" class="btn-primary btn-red" style="width:100%; max-width:440px;" onclick="saveUserWishes()">
+            💾 Guardar carta completa
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 3: VISTA ADMIN -->
+    <div id="view-admin" class="hidden">
+      <div class="top-user-strip">
+        <span class="saludo" id="admin-greeting">👑 Panel Admin</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-mini add" onclick="refreshFromSheet()">🔄 Actualizar datos</button>
+          <button type="button" class="btn-mini add" onclick="switchAdminToOwnWishes()">🎁 Cargar MIS deseos</button>
+          <button type="button" class="btn-switch" onclick="goHome()">🚪 Salir</button>
+        </div>
+      </div>
+
+      <div id="sync-status-badge" class="sync-badge online">🟢 Conectado a Google Sheets (todos ven los datos en vivo)</div>
+
+      <div class="admin-card">
+        <h3>📋 Estado de los Adultos/as (<span id="progress-count">0/11</span>)</h3>
+        <p style="margin-top:0; color:#4b5563;">Podés ver o ayudar a cargar los deseos de cualquier familiar antes del sorteo.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Familiar</th>
+              <th>Estado</th>
+              <th>Deseos</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="admin-users-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="admin-card" style="border: 3px solid #65a30d; background-color: #f7fee7;">
+        <h3 style="color:#365314;">🧸 Cartas a Papá Noel de los Chicos (Matheo, Lola, Bruno, Vitto)</h3>
+        <div style="background:#fef08a; border:2px solid #ca8a04; border-radius:12px; padding:10px 12px; margin-bottom:12px; color:#713f12; font-weight:800;">
+          🎁 Regalo obligatorio o nada (pequeño presente, que no haya diferencias).
+        </div>
+        <div id="admin-kids-list-container"></div>
+      </div>
+
+      <div class="draw-box">
+        <h3 style="margin-top:0; font-size:1.4rem; color:#92400e;">🎲 Sorteo del Amigo Invisible (Cero Spoilers)</h3>
+        <p style="margin-top:0; line-height:1.45;">
+          El botón <strong>💬 Enviar WhatsApp</strong> abre directamente el WhatsApp de cada familiar con su <strong>Link Secreto único</strong> (incluye a su Amigo Invisible + las cartas de Matheo, Lola, Bruno y Vitto).
+        </p>
+
+        <div style="background:white; padding:12px; border-radius:12px; margin-bottom:14px; border:1px solid #f59e0b;">
+          <label style="font-weight:800; display:block; margin-bottom:4px;">📱 Celular de prueba (opcional):</label>
+          <span style="font-size:0.95rem; color:#4b5563; display:block; margin-bottom:6px;">
+            Dejalo vacío para abrir el WhatsApp real de cada familiar. Si ponés tu número, te llegan todos a vos para probar.
+          </span>
+          <input type="text" id="test-phone-input" value="" placeholder="Opcional: tu celular (ej: 5491165154960)" style="margin-bottom:0;" oninput="if(state.drawPairs) renderDrawResults();">
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+          <button type="button" class="btn-primary btn-red" onclick="runDraw()">🎲 Realizar sorteo ahora (11 participantes)</button>
+          <button type="button" id="btn-toggle-spoilers" class="btn-switch hidden" onclick="toggleSpoilers()">👁️ Revelar / Ocultar asignados</button>
+        </div>
+
+        <div id="draw-status-banner" class="toast success hidden" style="margin-bottom:14px;"></div>
+
+        <div id="draw-results-area" class="hidden">
+          <table style="background:white; border-radius:12px; overflow:hidden;">
+            <thead>
+              <tr>
+                <th>Participante</th>
+                <th>Le regala a...</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="draw-results-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEcQ1nfVC0rcu6Pa3c1dgIYFLvvmTZ0d7NDrhHARgPXNAhkTbW-ec40Tmvp5dBJAM/exec";
+
+  var USERS = [
+    { name: "Tamara", role: "admin", phone: "5491165154960" },
+    { name: "Cristian Gustavo", role: "admin", phone: "5491158300962" },
+    { name: "María Ángeles", role: "user", phone: "5491140556355" },
+    { name: "Dafne", role: "user", phone: "5491141581553" },
+    { name: "Norma", role: "user", phone: "5491131563189" },
+    { name: "Walter", role: "user", phone: "5491156653302" },
+    { name: "Martin", role: "user", phone: "5491160944718" },
+    { name: "Lule", role: "user", phone: "5491125421480" },
+    { name: "Hugo", role: "user", phone: "5491131563204" },
+    { name: "Matias", role: "user", phone: "5491170042346" },
+    { name: "Emilio", role: "user", phone: "5492944586236" }
+  ];
+
+  var KIDS = ["Matheo", "Lola", "Bruno", "Vitto"];
+  var STORAGE_KEY = "amigo_invisible_familia_2026_prod";
+
+  function isCloudConfigured() {
+    return SCRIPT_URL && SCRIPT_URL.indexOf("https://script.google.com/") === 0;
+  }
+
+  function getDefaultKidsWishes() {
+    return {
+      "Matheo": [
+        { text: "Camiseta de fútbol / ropa deportiva (talle 16/S)", links: [], images: [] },
+        { text: "Auriculares inalámbricos o libro de ciencia ficción", links: [], images: [] }
+      ],
+      "Lola": [
+        { text: "Set de marcadores pastel y block de dibujo", links: [], images: [] },
+        { text: "Juego de mesa o accesorio para el pelo", links: [], images: [] }
+      ],
+      "Bruno": [
+        { text: "Camión de bomberos o autos de carrera", links: [], images: [] },
+        { text: "Rompecabezas de dinosaurios o bloques para armar", links: [], images: [] }
+      ],
+      "Vitto": [
+        { text: "Pelota blanda o juguete musical con luces", links: [], images: [] },
+        { text: "Librito de tela / cuentos ilustrados de animales", links: [], images: [] }
+      ]
+    };
+  }
+
+  function getDefaultState() {
+    return {
+      wishesByUser: {},
+      wishesByKid: getDefaultKidsWishes(),
+      drawPairs: null
+    };
+  }
+
+  function loadLocalState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.wishesByUser) {
+          if (!parsed.wishesByKid) parsed.wishesByKid = getDefaultKidsWishes();
+          return parsed;
+        }
+      }
+    } catch (e) {}
+    return getDefaultState();
+  }
+
+  var state = loadLocalState();
+  var currentUser = null;
+  var editingTargetType = "user";
+  var draftWishes = [];
+  var spoilersVisible = false;
+  var toastTimer = null;
+
+  function persistLocal() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function setLoading(show, text) {
+    var el = document.getElementById("loading-bar");
+    if (!el) return;
+    if (show) {
+      el.textContent = text || "⏳ Conectando con la planilla familiar...";
+      el.classList.remove("hidden");
+    } else {
+      el.classList.add("hidden");
+    }
+  }
+
+  function showToast(msg, isSuccess) {
+    var el = document.getElementById("toast-msg");
+    if (!el) return;
+    if (toastTimer) clearTimeout(toastTimer);
+    el.textContent = msg;
+    el.className = isSuccess ? "toast success" : "toast";
+    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    toastTimer = setTimeout(function () {
+      el.className = "toast hidden";
+    }, 5000);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function generateShortToken() {
+    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+    var out = "";
+    for (var i = 0; i < 12; i++) {
+      out += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return out;
+  }
+
+  function encodeTicket(obj) {
+    var json = JSON.stringify(obj);
+    var b64 = btoa(unescape(encodeURIComponent(json)));
+    return encodeURIComponent(b64);
+  }
+
+  function decodeTicket(str) {
+    if (!str) return null;
+    try {
+      var clean = decodeURIComponent(str.trim());
+      var json = decodeURIComponent(escape(atob(clean)));
+      return JSON.parse(json);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /* --- SINCRONIZACIÓN CON GOOGLE SHEETS --- */
+  function fetchStateFromSheet(callback) {
+    if (!isCloudConfigured()) {
+      if (callback) callback(false);
+      return;
+    }
+    setLoading(true, "⏳ Cargando cartas desde Google Sheets...");
+    fetch(SCRIPT_URL + "?action=getState&t=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        setLoading(false);
+        if (data && data.ok) {
+          state.wishesByUser = data.wishesByUser || {};
+          if (data.wishesByKid && Object.keys(data.wishesByKid).length > 0) {
+            state.wishesByKid = data.wishesByKid;
+          }
+          state.drawPairs = data.drawPairs || null;
+          persistLocal();
+          renderHomeKidsBoard();
+          if (callback) callback(true);
+        } else {
+          if (callback) callback(false);
+        }
+      })
+      .catch(function () {
+        setLoading(false);
+        if (callback) callback(false);
+      });
+  }
+
+  function postToSheet(payload, onDone) {
+    if (!isCloudConfigured()) {
+      if (onDone) onDone(true);
+      return;
+    }
+    setLoading(true, "💾 Guardando en Google Sheets...");
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        setLoading(false);
+        if (data && data.ok) {
+          if (onDone) onDone(true);
+        } else {
+          showToast("⚠️ Error al guardar en la planilla. Reintentá en unos segundos.", false);
+          if (onDone) onDone(false);
+        }
+      })
+      .catch(function () {
+        setLoading(false);
+        showToast("⚠️ Sin conexión con Google Sheets. Verificá internet y reintentá.", false);
+        if (onDone) onDone(false);
+      });
+  }
+
+  function refreshFromSheet() {
+    fetchStateFromSheet(function (ok) {
+      if (ok) {
+        openAdminView();
+        showToast("✅ Datos actualizados desde Google Sheets.", true);
+      } else {
+        showToast("⚠️ No se pudo conectar con Google Sheets.", false);
+      }
+    });
+  }
+
+  function renderHomeKidsBoard() {
+    var grid = document.getElementById("home-kids-grid");
+    if (!grid) return;
+    if (!state.wishesByKid) state.wishesByKid = getDefaultKidsWishes();
+
+    var html = "";
+    for (var i = 0; i < KIDS.length; i++) {
+      var kidName = KIDS[i];
+      var list = state.wishesByKid[kidName] || [];
+      var itemsHtml = "";
+      if (list.length === 0) {
+        itemsHtml = "<div style='color:#6b7280; font-style:italic; margin-top:6px;'>Sin deseos cargados aún.</div>";
+      } else {
+        itemsHtml = "<ol style='margin:8px 0 0; padding-left:22px; font-size:1.12rem;'>";
+        for (var j = 0; j < list.length; j++) {
+          var w = list[j];
+          var linksHtml = "";
+          if (w.links && w.links.length > 0) {
+            for (var k = 0; k < w.links.length; k++) {
+              linksHtml += "<br><a href='" + escapeHtml(w.links[k]) + "' target='_blank' rel='noopener noreferrer' style='color:#1d4ed8; font-weight:800;'>🔗 Ver referencia</a>";
+            }
+          }
+          itemsHtml += "<li style='margin-bottom:6px;'><strong>" + escapeHtml(w.text) + "</strong>" + linksHtml + "</li>";
+        }
+        itemsHtml += "</ol>";
+      }
+      html += "<div class='home-kid-card'><div style='font-size:1.25rem; font-weight:900; color:#14532d;'>🧸 " + escapeHtml(kidName) + "</div>" + itemsHtml + "</div>";
+    }
+    grid.innerHTML = html;
+  }
+
+  function goHome() {
+    currentUser = null;
+    editingTargetType = "user";
+    var sel = document.getElementById("user-select");
+    if (sel) sel.value = "";
+    document.getElementById("view-user").classList.add("hidden");
+    document.getElementById("view-admin").classList.add("hidden");
+    document.getElementById("view-ticket").classList.add("hidden");
+    renderHomeKidsBoard();
+    document.getElementById("view-login").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function loginSelected() {
+    var sel = document.getElementById("user-select");
+    var name = sel ? sel.value : "";
+    if (!name) {
+      showToast("⚠️ Por favor elegí tu nombre de la lista primero.", false);
+      if (sel) sel.focus();
+      return;
+    }
+    var found = null;
+    for (var i = 0; i < USERS.length; i++) {
+      if (USERS[i].name === name) {
+        found = USERS[i];
+        break;
+      }
+    }
+    if (!found) return;
+    currentUser = found;
+
+    var proceed = function () {
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("view-ticket").classList.add("hidden");
+      if (currentUser.role === "admin") {
+        openAdminView();
+      } else {
+        openUserWishesView(currentUser.name);
+      }
+      window.scrollTo(0, 0);
+    };
+
+    if (isCloudConfigured()) {
+      fetchStateFromSheet(proceed);
+    } else {
+      proceed();
+    }
+  }
+
+  function handleBackFromUserView() {
+    if (editingTargetType === "kid") {
+      editingTargetType = "user";
+      openAdminView();
+      return;
+    }
+    var targetUser = document.getElementById("view-user").getAttribute("data-target-user");
+    if (currentUser && currentUser.role === "admin" && targetUser !== currentUser.name) {
+      openAdminView();
+      return;
+    }
+    goHome();
+  }
+
+  function openUserWishesView(targetName) {
+    editingTargetType = "user";
+    document.getElementById("view-admin").classList.add("hidden");
+    document.getElementById("view-login").classList.add("hidden");
+    document.getElementById("view-user").classList.remove("hidden");
+    document.getElementById("view-user").setAttribute("data-target-user", targetName);
+
+    var isAdminHelping = currentUser && currentUser.name !== targetName;
+    document.getElementById("user-greeting").textContent = isAdminHelping
+      ? "✏️ Editando carta de: " + targetName
+      : "🎄 ¡Hola, " + targetName + "!";
+    document.getElementById("btn-user-back").textContent = isAdminHelping
+      ? "⬅️ Volver al Panel Admin"
+      : "🔄 Cambiar de persona";
+
+    var ruleEl = document.getElementById("form-rule-text");
+    if (ruleEl) {
+      ruleEl.innerHTML = "Podés cargar <span style='text-decoration: underline;'>hasta 5 deseos</span>. Solo el <strong>DESEO #1 es obligatorio</strong> (detallá talles, color o preferencia según corresponda).";
+    }
+
+    var existing = state.wishesByUser[targetName];
+    if (existing && existing.length > 0 && !isAdminHelping) {
+      document.getElementById("user-saved-state").classList.remove("hidden");
+      document.getElementById("user-form-state").classList.add("hidden");
+      var ol = document.getElementById("saved-wishes-ol");
+      var liHtml = "";
+      for (var i = 0; i < existing.length; i++) {
+        var w = existing[i];
+        var linkText = (w.links && w.links.length > 0)
+          ? "<br><span style='font-size:0.95rem; color:#1d4ed8;'>🔗 " + escapeHtml(w.links.join(" | ")) + "</span>"
+          : "";
+        var photoText = (w.images && w.images.length > 0)
+          ? "<br><span style='font-size:0.95rem; color:#166534;'>📷 " + w.images.length + " foto(s) adjunta(s)</span>"
+          : "";
+        liHtml += "<li style='margin-bottom:8px;'><strong>" + escapeHtml(w.text) + "</strong>" + linkText + photoText + "</li>";
+      }
+      ol.innerHTML = liHtml;
+    } else {
+      draftWishes = [];
+      if (existing && existing.length > 0) {
+        for (var j = 0; j < existing.length; j++) {
+          draftWishes.push({
+            text: existing[j].text,
+            links: (existing[j].links || []).slice(),
+            images: (existing[j].images || []).slice(),
+            collapsed: true,
+            showImgUrlInput: false
+          });
+        }
+      } else {
+        draftWishes.push({ text: "", links: [], images: [], collapsed: false, showImgUrlInput: false });
+      }
+      document.getElementById("user-saved-state").classList.add("hidden");
+      document.getElementById("user-form-state").classList.remove("hidden");
+      renderWishSlots();
+    }
+  }
+
+  function openKidWishesEditor(kidName) {
+    editingTargetType = "kid";
+    document.getElementById("view-admin").classList.add("hidden");
+    document.getElementById("view-user").classList.remove("hidden");
+    document.getElementById("view-user").setAttribute("data-target-user", kidName);
+    document.getElementById("user-greeting").textContent = "🧸 Carta a Papá Noel de: " + kidName;
+    document.getElementById("btn-user-back").textContent = "⬅️ Volver al Panel Admin";
+
+    var ruleEl = document.getElementById("form-rule-text");
+    if (ruleEl) {
+      ruleEl.innerHTML = "Cargando deseos para <strong>" + escapeHtml(kidName) + "</strong> (<span style='text-decoration: underline;'>hasta 5 deseos</span>, mínimo 1 obligatorio).";
+    }
+
+    var existing = (state.wishesByKid && state.wishesByKid[kidName]) || [];
+    draftWishes = [];
+    if (existing.length > 0) {
+      for (var i = 0; i < existing.length; i++) {
+        draftWishes.push({
+          text: existing[i].text,
+          links: (existing[i].links || []).slice(),
+          images: (existing[i].images || []).slice(),
+          collapsed: true,
+          showImgUrlInput: false
+        });
+      }
+    } else {
+      draftWishes.push({ text: "", links: [], images: [], collapsed: false, showImgUrlInput: false });
+    }
+
+    document.getElementById("user-saved-state").classList.add("hidden");
+    document.getElementById("user-form-state").classList.remove("hidden");
+    renderWishSlots();
+  }
+
+  function enableEditMode() {
+    var targetName = document.getElementById("view-user").getAttribute("data-target-user");
+    var sourceMap = editingTargetType === "kid" ? state.wishesByKid : state.wishesByUser;
+    var existing = (sourceMap && sourceMap[targetName]) || [];
+    draftWishes = [];
+    if (existing.length > 0) {
+      for (var i = 0; i < existing.length; i++) {
+        draftWishes.push({
+          text: existing[i].text,
+          links: (existing[i].links || []).slice(),
+          images: (existing[i].images || []).slice(),
+          collapsed: true,
+          showImgUrlInput: false
+        });
+      }
+    } else {
+      draftWishes.push({ text: "", links: [], images: [], collapsed: false, showImgUrlInput: false });
+    }
+    document.getElementById("user-saved-state").classList.add("hidden");
+    document.getElementById("user-form-state").classList.remove("hidden");
+    renderWishSlots();
+  }
+
+  function syncDraftTextFromDom() {
+    for (var i = 0; i < draftWishes.length; i++) {
+      var el = document.getElementById("wish-text-input-" + i);
+      if (el) draftWishes[i].text = el.value;
+    }
+  }
+
+  function confirmSingleWish(idx) {
+    syncDraftTextFromDom();
+    if (!draftWishes[idx].text || !draftWishes[idx].text.trim()) {
+      showToast("⚠️ Escribí qué te gustaría recibir en el Deseo #" + (idx + 1) + " antes de confirmar.", false);
+      var txtEl = document.getElementById("wish-text-input-" + idx);
+      if (txtEl) txtEl.focus();
+      return;
+    }
+    draftWishes[idx].text = draftWishes[idx].text.trim();
+    draftWishes[idx].collapsed = true;
+    draftWishes[idx].showImgUrlInput = false;
+    renderWishSlots();
+  }
+
+  function expandWishSlot(idx) {
+    syncDraftTextFromDom();
+    draftWishes[idx].collapsed = false;
+    renderWishSlots();
+  }
+
+  function addNextCollapsedWish() {
+    if (draftWishes.length >= 5) return;
+    draftWishes.push({ text: "", links: [], images: [], collapsed: false, showImgUrlInput: false });
+    renderWishSlots();
+  }
+
+  function removeWishSlot(idx) {
+    if (idx === 0) return;
+    syncDraftTextFromDom();
+    draftWishes.splice(idx, 1);
+    renderWishSlots();
+  }
+
+  function addLinkInput(wIdx) {
+    syncDraftTextFromDom();
+    if (draftWishes[wIdx].links.length >= 3) return;
+    draftWishes[wIdx].links.push("");
+    renderWishSlots();
+  }
+
+  function removeLinkInput(wIdx, lIdx) {
+    syncDraftTextFromDom();
+    draftWishes[wIdx].links.splice(lIdx, 1);
+    renderWishSlots();
+  }
+
+  function updateLinkVal(wIdx, lIdx, val) {
+    draftWishes[wIdx].links[lIdx] = val;
+  }
+
+  function compressImageFile(file, callback) {
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var img = new Image();
+      img.onload = function () {
+        var maxDim = 360;
+        var w = img.width;
+        var h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+        var canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        try {
+          callback(canvas.toDataURL("image/jpeg", 0.55));
+        } catch (err) {
+          callback(e.target.result);
+        }
+      };
+      img.onerror = function () {
+        callback(e.target.result);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleFileUpload(wIdx, inputEl) {
+    syncDraftTextFromDom();
+    var files = inputEl.files || [];
+    var remaining = 3 - draftWishes[wIdx].images.length;
+    var limit = Math.min(files.length, remaining);
+    for (var i = 0; i < limit; i++) {
+      compressImageFile(files[i], function (dataUrl) {
+        if (draftWishes[wIdx] && draftWishes[wIdx].images.length < 3) {
+          draftWishes[wIdx].images.push(dataUrl);
+          renderWishSlots();
+        }
+      });
+    }
+  }
+
+  function toggleImageUrlBox(wIdx) {
+    syncDraftTextFromDom();
+    draftWishes[wIdx].showImgUrlInput = !draftWishes[wIdx].showImgUrlInput;
+    renderWishSlots();
+  }
+
+  function confirmImageUrl(wIdx) {
+    syncDraftTextFromDom();
+    var input = document.getElementById("img-url-field-" + wIdx);
+    if (input && input.value.trim() && draftWishes[wIdx].images.length < 3) {
+      draftWishes[wIdx].images.push(input.value.trim());
+      draftWishes[wIdx].showImgUrlInput = false;
+      renderWishSlots();
+    }
+  }
+
+  function removeImage(wIdx, imgIdx) {
+    syncDraftTextFromDom();
+    draftWishes[wIdx].images.splice(imgIdx, 1);
+    renderWishSlots();
+  }
+
+  function renderWishSlots() {
+    var container = document.getElementById("wishes-container");
+    container.innerHTML = "";
+
+    for (var idx = 0; idx < draftWishes.length; idx++) {
+      var w = draftWishes[idx];
+      var isReq = idx === 0;
+
+      if (w.collapsed) {
+        var linksCount = 0;
+        for (var lc = 0; lc < (w.links || []).length; lc++) {
+          if (w.links[lc] && w.links[lc].trim()) linksCount++;
+        }
+        var imgsCount = (w.images || []).length;
+        var extras = [];
+        if (linksCount > 0) extras.push("🔗 " + linksCount + " link(s)");
+        if (imgsCount > 0) extras.push("📷 " + imgsCount + " foto(s)");
+
+        var collapsedCard = document.createElement("div");
+        collapsedCard.className = "wish-card-collapsed";
+        collapsedCard.innerHTML =
+          "<div>" +
+            "<div class='collapsed-title'>✅ Deseo #" + (idx + 1) + ": " + escapeHtml(w.text) + "</div>" +
+            "<div class='collapsed-meta'>" + (extras.length > 0 ? extras.join(" • ") : "Sin links ni fotos extra") + "</div>" +
+          "</div>" +
+          "<div style='display:flex; gap:6px; flex-shrink:0;'>" +
+            "<button type='button' class='btn-mini add' onclick='expandWishSlot(" + idx + ")'>✏️ Editar</button>" +
+            (!isReq ? "<button type='button' class='btn-mini del' onclick='removeWishSlot(" + idx + ")'>✕</button>" : "") +
+          "</div>";
+        container.appendChild(collapsedCard);
+        continue;
+      }
+
+      var linksHtml = "";
+      for (var lIdx = 0; lIdx < w.links.length; lIdx++) {
+        linksHtml +=
+          "<div class='opt-row'>" +
+            "<input type='url' placeholder='Pegá acá el link (ej: https://meli.la/...)' value='" + escapeHtml(w.links[lIdx]) + "' oninput='updateLinkVal(" + idx + "," + lIdx + ",this.value)'>" +
+            "<button type='button' class='btn-mini del' onclick='removeLinkInput(" + idx + "," + lIdx + ")'>✕</button>" +
+          "</div>";
+      }
+
+      var imgsHtml = "";
+      for (var iIdx = 0; iIdx < w.images.length; iIdx++) {
+        imgsHtml +=
+          "<div class='img-thumb'>" +
+            "<img src='" + escapeHtml(w.images[iIdx]) + "' alt='Ref'>" +
+            "<button type='button' onclick='removeImage(" + idx + "," + iIdx + ")'>✕</button>" +
+          "</div>";
+      }
+
+      var addLinkBtn = w.links.length < 3
+        ? "<button type='button' class='btn-mini add' onclick='addLinkInput(" + idx + ")'>🔗 Pegar un link (" + w.links.length + "/3)</button>"
+        : "";
+
+      var addImgBtns = w.images.length < 3
+        ? "<label class='btn-mini add' style='cursor:pointer; display:inline-block;'>📷 Subir foto (" + w.images.length + "/3)<input type='file' accept='image/*' style='display:none' onchange='handleFileUpload(" + idx + ",this)'></label>" +
+          "<button type='button' class='btn-mini' onclick='toggleImageUrlBox(" + idx + ")'>🌐 Link de foto</button>"
+        : "";
+
+      var imgUrlBox = (w.showImgUrlInput && w.images.length < 3)
+        ? "<div class='opt-row' style='margin-top:8px;'><input type='url' id='img-url-field-" + idx + "' placeholder='Pegá acá el link de la imagen...'><button type='button' class='btn-mini add' onclick='confirmImageUrl(" + idx + ")'>Listo</button></div>"
+        : "";
+
+      var card = document.createElement("div");
+      card.className = "wish-card";
+      card.innerHTML =
+        "<div class='wish-header'>" +
+          "<span class='wish-title'>🎁 Deseo #" + (idx + 1) + "</span>" +
+          "<div>" +
+            "<span class='" + (isReq ? "badge-req" : "badge-opt") + "'>" + (isReq ? "Obligatorio" : "Opcional") + "</span>" +
+            (!isReq ? "<button type='button' class='btn-mini del' style='margin-left:6px;' onclick='removeWishSlot(" + idx + ")'>Quitar</button>" : "") +
+          "</div>" +
+        "</div>" +
+        "<label class='field-label'>1. Escribí qué te gustaría recibir (detallá talle, color o detalle):</label>" +
+        "<input type='text' id='wish-text-input-" + idx + "' placeholder='Ej: Set de mate o libro de novelas' value='" + escapeHtml(w.text) + "'>" +
+        "<div class='opt-section'>" +
+          "<div style='font-weight:800; margin-bottom:8px; color:#334155;'>2. ¿Querés sumar un link o foto de ejemplo? (Opcional, hasta 3)</div>" +
+          linksHtml +
+          "<div style='display:flex; flex-wrap:wrap; gap:8px;'>" + addLinkBtn + addImgBtns + "</div>" +
+          imgUrlBox +
+          (w.images.length > 0 ? "<div class='img-preview-grid'>" + imgsHtml + "</div>" : "") +
+        "</div>" +
+        "<div style='margin-top:16px; text-align:center;'>" +
+          "<button type='button' class='btn-primary' style='width:100%;' onclick='confirmSingleWish(" + idx + ")'>✅ Listo este deseo</button>" +
+        "</div>";
+      container.appendChild(card);
+    }
+
+    var allCollapsed = draftWishes.length > 0;
+    var hasAtLeastOneConfirmed = false;
+    for (var c = 0; c < draftWishes.length; c++) {
+      if (!draftWishes[c].collapsed) allCollapsed = false;
+      if (draftWishes[c].collapsed && draftWishes[c].text.trim() !== "") hasAtLeastOneConfirmed = true;
+    }
+
+    var promptBox = document.getElementById("next-wish-prompt-box");
+    var fallbackSave = document.getElementById("fallback-save-bar");
+
+    if (allCollapsed) {
+      promptBox.classList.remove("hidden");
+      fallbackSave.classList.add("hidden");
+      var count = draftWishes.length;
+      document.getElementById("next-wish-title").textContent = "✅ ¡Deseo #" + count + " confirmado!";
+      var addNextBtn = document.getElementById("btn-add-next-wish");
+      if (count < 5) {
+        document.getElementById("next-wish-subtitle").textContent = "Llevás " + count + " de 5 deseos. ¿Querés agregar otro?";
+        addNextBtn.classList.remove("hidden");
+        addNextBtn.textContent = "➕ Sí, agregar Deseo #" + (count + 1);
+      } else {
+        document.getElementById("next-wish-subtitle").textContent = "¡Ya completaste el máximo de 5 deseos!";
+        addNextBtn.classList.add("hidden");
+      }
+    } else {
+      promptBox.classList.add("hidden");
+      if (hasAtLeastOneConfirmed) {
+        fallbackSave.classList.remove("hidden");
+      } else {
+        fallbackSave.classList.add("hidden");
+      }
+    }
+  }
+
+  function saveUserWishes() {
+    syncDraftTextFromDom();
+    var targetName = document.getElementById("view-user").getAttribute("data-target-user");
+    if (!targetName) return;
+
+    if (!draftWishes[0] || !draftWishes[0].text || !draftWishes[0].text.trim()) {
+      showToast("⚠️ Por favor completá al menos el DESEO #1 (obligatorio) antes de guardar.", false);
+      return;
+    }
+
+    var cleaned = [];
+    for (var i = 0; i < draftWishes.length; i++) {
+      var w = draftWishes[i];
+      if (w.text && w.text.trim() !== "") {
+        var cleanLinks = [];
+        for (var j = 0; j < (w.links || []).length; j++) {
+          if (w.links[j] && w.links[j].trim()) cleanLinks.push(w.links[j].trim());
+        }
+        cleaned.push({
+          text: w.text.trim(),
+          links: cleanLinks,
+          images: (w.images || []).slice()
+        });
+      }
+    }
+
+    var targetTypeCopy = editingTargetType;
+    postToSheet({
+      action: "saveWishes",
+      targetType: targetTypeCopy,
+      name: targetName,
+      wishes: cleaned
+    }, function (ok) {
+      if (!ok) return;
+
+      if (targetTypeCopy === "kid") {
+        if (!state.wishesByKid) state.wishesByKid = {};
+        state.wishesByKid[targetName] = cleaned;
+        persistLocal();
+        renderHomeKidsBoard();
+        editingTargetType = "user";
+        openAdminView();
+        showToast("✅ ¡Se guardó la carta de " + targetName + "!", true);
+        return;
+      }
+
+      state.wishesByUser[targetName] = cleaned;
+      persistLocal();
+
+      if (currentUser && currentUser.role === "admin" && currentUser.name !== targetName) {
+        openAdminView();
+        showToast("✅ ¡Se guardaron los deseos de " + targetName + "!", true);
+      } else {
+        openUserWishesView(targetName);
+        showToast("✅ ¡Tus deseos quedaron guardados!", true);
+      }
+    });
+  }
+
+  /* --- PANEL ADMIN --- */
+  function openAdminView() {
+    document.getElementById("view-user").classList.add("hidden");
+    document.getElementById("view-login").classList.add("hidden");
+    document.getElementById("view-admin").classList.remove("hidden");
+    document.getElementById("admin-greeting").textContent = "👑 Panel Admin (" + (currentUser ? currentUser.name : "Admin") + ")";
+
+    var badge = document.getElementById("sync-status-badge");
+    if (badge) {
+      if (isCloudConfigured()) {
+        badge.className = "sync-badge online";
+        badge.textContent = "🟢 Conectado a Google Sheets (todos ven los datos en vivo)";
+      } else {
+        badge.className = "sync-badge offline";
+        badge.textContent = "⚠️ Modo local";
+      }
+    }
+
+    var tbody = document.getElementById("admin-users-tbody");
+    tbody.innerHTML = "";
+    var readyCount = 0;
+
+    for (var i = 0; i < USERS.length; i++) {
+      var u = USERS[i];
+      var list = state.wishesByUser[u.name] || [];
+      var isReady = list.length > 0;
+      if (isReady) readyCount++;
+
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td><strong>" + escapeHtml(u.name) + "</strong>" + (u.role === "admin" ? " 👑" : "") + "</td>" +
+        "<td><span class='" + (isReady ? "status-ok" : "status-pending") + "'>" + (isReady ? "✅ Listo" : "⏳ Falta") + "</span></td>" +
+        "<td>" + list.length + " deseo(s)</td>" +
+        "<td><button type='button' class='btn-mini add' onclick=\"openUserWishesView('" + escapeHtml(u.name) + "')\">✏️ Ver/Editar</button></td>";
+      tbody.appendChild(tr);
+    }
+
+    document.getElementById("progress-count").textContent = readyCount + "/" + USERS.length;
+    renderAdminKidsSection();
+
+    if (state.drawPairs) {
+      renderDrawResults();
+    }
+  }
+
+  function renderAdminKidsSection() {
+    var container = document.getElementById("admin-kids-list-container");
+    if (!container) return;
+    if (!state.wishesByKid) state.wishesByKid = getDefaultKidsWishes();
+
+    var html = "";
+    for (var i = 0; i < KIDS.length; i++) {
+      var kidName = KIDS[i];
+      var list = state.wishesByKid[kidName] || [];
+      var listHtml = "";
+      if (list.length === 0) {
+        listHtml = "<div style='color:#6b7280; font-style:italic; margin-top:6px;'>Sin deseos cargados aún</div>";
+      } else {
+        listHtml = "<ol style='margin:6px 0 0; padding-left:20px;'>";
+        for (var j = 0; j < list.length; j++) {
+          listHtml += "<li><strong>" + escapeHtml(list[j].text) + "</strong></li>";
+        }
+        listHtml += "</ol>";
+      }
+      html +=
+        "<div class='kid-admin-card'>" +
+          "<div class='kid-admin-card-header'>" +
+            "<strong style='font-size:1.15rem; color:#14532d;'>🧸 " + escapeHtml(kidName) + " (" + list.length + "/5 deseos)</strong>" +
+            "<button type='button' class='btn-mini add' onclick=\"openKidWishesEditor('" + escapeHtml(kidName) + "')\">✏️ Editar</button>" +
+          "</div>" +
+          listHtml +
+        "</div>";
+    }
+    container.innerHTML = html;
+  }
+
+  function switchAdminToOwnWishes() {
+    if (currentUser) openUserWishesView(currentUser.name);
+  }
+
+  /* Sorteo cíclico cerrado (11 participantes) */
+  function runDraw() {
+    if (state.drawPairs && !confirm("Ya hay un sorteo guardado. ¿Querés volver a sortear y reemplazar el anterior?")) {
+      return;
+    }
+
+    var pool = USERS.slice();
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
+    }
+
+    var pairs = [];
+    for (var k = 0; k < pool.length; k++) {
+      pairs.push({
+        giver: pool[k].name,
+        receiver: pool[(k + 1) % pool.length].name,
+        token: generateShortToken()
+      });
+    }
+
+    var ordered = [];
+    for (var m = 0; m < USERS.length; m++) {
+      for (var n = 0; n < pairs.length; n++) {
+        if (pairs[n].giver === USERS[m].name) {
+          ordered.push(pairs[n]);
+          break;
+        }
+      }
+    }
+
+    postToSheet({
+      action: "saveDraw",
+      pairs: ordered
+    }, function (ok) {
+      if (!ok) return;
+      state.drawPairs = ordered;
+      spoilersVisible = false;
+      persistLocal();
+      renderDrawResults();
+
+      var banner = document.getElementById("draw-status-banner");
+      banner.textContent = "✅ ¡Sorteo guardado con éxito (11 participantes, ciclo cerrado)! Tocá '💬 Enviar WhatsApp' en cada fila para mandar su link secreto.";
+      banner.classList.remove("hidden");
+      showToast("✅ ¡Sorteo realizado y guardado!", true);
+    });
+  }
+
+  function toggleSpoilers() {
+    spoilersVisible = !spoilersVisible;
+    renderDrawResults();
+  }
+
+  function buildTicketPayload(giver, receiver) {
+    var rawWishes = state.wishesByUser[receiver] || [];
+    var compactWishes = [];
+    for (var i = 0; i < rawWishes.length; i++) {
+      compactWishes.push({
+        text: rawWishes[i].text,
+        links: rawWishes[i].links || []
+      });
+    }
+    var compactKids = {};
+    var kidsSrc = state.wishesByKid || getDefaultKidsWishes();
+    for (var k = 0; k < KIDS.length; k++) {
+      var kidName = KIDS[k];
+      var kList = kidsSrc[kidName] || [];
+      compactKids[kidName] = [];
+      for (var j = 0; j < kList.length; j++) {
+        compactKids[kidName].push({
+          text: kList[j].text,
+          links: kList[j].links || []
+        });
+      }
+    }
+    return {
+      giver: giver,
+      receiver: receiver,
+      wishes: compactWishes,
+      kidsWishes: compactKids
+    };
+  }
+
+  function getBaseAppUrl() {
+    var proto = window.location.protocol;
+    if (proto === "http:" || proto === "https:") {
+      return window.location.origin + window.location.pathname;
+    }
+    if (proto === "file:") {
+      return window.location.href.split("#")[0].split("?")[0];
+    }
+    return "https://tu-usuario.github.io/amigo-invisible-2026/";
+  }
+
+  function buildSecretLinkUrl(pair) {
+    var base = getBaseAppUrl();
+    if (isCloudConfigured() && pair.token) {
+      return base + "#s=" + encodeURIComponent(pair.token);
+    }
+    var token = encodeTicket(buildTicketPayload(pair.giver, pair.receiver));
+    return base + "#ticket=" + token;
+  }
+
+  function buildSecretWaMessage(pair) {
+    var secretLink = buildSecretLinkUrl(pair);
+    return "🎄 ¡Hola " + pair.giver + "! Ya se hizo el sorteo del Amigo Invisible Navideño 2026 🎅\n\n🤫 Tocá tu link secreto personal para descubrir a quién te tocó regalar, ver su lista de deseos (presupuesto sugerido $30.000 a $40.000) y las cartas de los chicos (Matheo, Lola, Bruno y Vitto):\n" + secretLink;
+  }
+
+  function buildWhatsAppApiUrl(phone, text) {
+    var cleanPhone = String(phone || "").replace(/\D/g, "");
+    return "https://api.whatsapp.com/send?phone=" + cleanPhone + "&text=" + encodeURIComponent(text);
+  }
+
+  function copySecretWaText(idx) {
+    var pair = state.drawPairs[idx];
+    if (!pair) return;
+    var msg = buildSecretWaMessage(pair);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(function () {
+        showToast("📋 Mensaje secreto para " + pair.giver + " copiado.", true);
+      }).catch(function () {
+        fallbackCopyText(msg, pair.giver);
+      });
+    } else {
+      fallbackCopyText(msg, pair.giver);
+    }
+  }
+
+  function fallbackCopyText(msg, giver) {
+    var ta = document.createElement("textarea");
+    ta.value = msg;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("📋 Mensaje secreto para " + giver + " copiado.", true);
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function openSecretTicketInApp(idx) {
+    var pair = state.drawPairs[idx];
+    if (!pair) return;
+    var fullWishes = state.wishesByUser[pair.receiver] || [];
+    var fullKids = state.wishesByKid || getDefaultKidsWishes();
+    openTicketView({
+      giver: pair.giver,
+      receiver: pair.receiver,
+      wishes: fullWishes,
+      kidsWishes: fullKids
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function openTicketView(ticketData) {
+    document.getElementById("view-login").classList.add("hidden");
+    document.getElementById("view-user").classList.add("hidden");
+    document.getElementById("view-admin").classList.add("hidden");
+    document.getElementById("view-ticket").classList.remove("hidden");
+
+    document.getElementById("ticket-giver-name").textContent = ticketData.giver;
+    document.getElementById("ticket-receiver-name").textContent = "🎁 " + ticketData.receiver;
+
+    var listEl = document.getElementById("ticket-wishes-list");
+    var wishes = ticketData.wishes || [];
+    if (wishes.length === 0) {
+      listEl.innerHTML = "<div class='ticket-wish-item'>Todavía no cargó deseos en su carta a Papá Noel.</div>";
+    } else {
+      var wHtml = "";
+      for (var i = 0; i < wishes.length; i++) {
+        var w = wishes[i];
+        var lBtns = "";
+        if (w.links && w.links.length > 0) {
+          for (var j = 0; j < w.links.length; j++) {
+            lBtns += "<div><a class='ticket-link-btn' href='" + escapeHtml(w.links[j]) + "' target='_blank' rel='noopener noreferrer'>🔗 Abrir link de referencia (" + escapeHtml(w.links[j]) + ")</a></div>";
+          }
+        }
+        var pImgs = "";
+        if (w.images && w.images.length > 0) {
+          pImgs += "<div class='ticket-photos-row'>";
+          for (var p = 0; p < w.images.length; p++) {
+            pImgs += "<img class='ticket-photo-img' src='" + escapeHtml(w.images[p]) + "' alt='Foto referencia'>";
+          }
+          pImgs += "</div>";
+        }
+        wHtml += "<div class='ticket-wish-item'><div style='font-size:1.25rem; font-weight:800; color:#7f1d1d;'>" + (i + 1) + ". " + escapeHtml(w.text) + "</div>" + lBtns + pImgs + "</div>";
+      }
+      listEl.innerHTML = wHtml;
+    }
+
+    var kidsContainer = document.getElementById("ticket-kids-list");
+    var kidsMap = ticketData.kidsWishes || state.wishesByKid || getDefaultKidsWishes();
+    var kHtml = "";
+    for (var k = 0; k < KIDS.length; k++) {
+      var kidName = KIDS[k];
+      var kwList = kidsMap[kidName] || [];
+      var innerOl = "<ol style='margin:4px 0 0; padding-left:20px;'>";
+      for (var m = 0; m < kwList.length; m++) {
+        var kLinks = "";
+        if (kwList[m].links && kwList[m].links.length > 0) {
+          for (var kl = 0; kl < kwList[m].links.length; kl++) {
+            kLinks += " <a href='" + escapeHtml(kwList[m].links[kl]) + "' target='_blank' rel='noopener noreferrer' style='color:#1d4ed8; font-weight:800;'>[🔗 Link]</a>";
+          }
+        }
+        innerOl += "<li><strong>" + escapeHtml(kwList[m].text) + "</strong>" + kLinks + "</li>";
+      }
+      innerOl += "</ol>";
+      kHtml += "<div class='ticket-kid-card'><strong style='font-size:1.15rem; color:#14532d;'>🧸 " + escapeHtml(kidName) + ":</strong>" + innerOl + "</div>";
+    }
+    kidsContainer.innerHTML = kHtml;
+  }
+
+  function exitTicketView() {
+    try {
+      if (window.location.hash) window.location.hash = "";
+    } catch (e) {}
+    goHome();
+  }
+
+  function renderDrawResults() {
+    document.getElementById("draw-results-area").classList.remove("hidden");
+    document.getElementById("btn-toggle-spoilers").classList.remove("hidden");
+    var tbody = document.getElementById("draw-results-tbody");
+    tbody.innerHTML = "";
+
+    var overrideInput = document.getElementById("test-phone-input");
+    var overridePhone = overrideInput ? overrideInput.value.replace(/\D/g, "") : "";
+
+    for (var i = 0; i < state.drawPairs.length; i++) {
+      var pair = state.drawPairs[i];
+      var giverObj = null;
+      for (var u = 0; u < USERS.length; u++) {
+        if (USERS[u].name === pair.giver) {
+          giverObj = USERS[u];
+          break;
+        }
+      }
+      var msg = buildSecretWaMessage(pair);
+      var targetPhone = overridePhone || (giverObj ? giverObj.phone : "");
+      var waUrl = buildWhatsAppApiUrl(targetPhone, msg);
+
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td><strong>" + escapeHtml(pair.giver) + "</strong></td>" +
+        "<td>" + (spoilersVisible ? "<strong>" + escapeHtml(pair.receiver) + "</strong>" : "<span class='spoiler-mask'>••••••</span>") + "</td>" +
+        "<td>" +
+          "<a class='wa-btn' href='" + waUrl + "' target='_blank' rel='noopener noreferrer'>💬 Enviar WhatsApp</a>" +
+          "<button type='button' class='sim-btn' onclick='openSecretTicketInApp(" + i + ")'>👁️ Ver pantalla secreta</button>" +
+          "<button type='button' class='copy-btn' onclick='copySecretWaText(" + i + ")'>📋 Copiar</button>" +
+        "</td>";
+      tbody.appendChild(tr);
+    }
+  }
+
+  function checkTicketHash() {
+    try {
+      var h = (window.location.hash || "").replace(/^#/, "");
+      if (h.indexOf("s=") === 0 && isCloudConfigured()) {
+        var shortToken = decodeURIComponent(h.slice(2));
+        setLoading(true, "🎁 Abriendo tu sobre secreto...");
+        fetch(SCRIPT_URL + "?action=getTicket&token=" + encodeURIComponent(shortToken) + "&t=" + Date.now())
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            setLoading(false);
+            if (data && data.ok && data.ticket) {
+              openTicketView(data.ticket);
+            } else {
+              showToast("⚠️ No se pudo abrir este link secreto (quizás se rehízo el sorteo).", false);
+              goHome();
+            }
+          })
+          .catch(function () {
+            setLoading(false);
+            showToast("⚠️ Error de conexión al abrir tu sobre secreto.", false);
+          });
+        return true;
+      }
+      if (h.indexOf("ticket=") === 0) {
+        var token = h.slice(7);
+        var data = decodeTicket(token);
+        if (data && data.giver && data.receiver) {
+          openTicketView(data);
+          return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  renderHomeKidsBoard();
+  if (!checkTicketHash()) {
+    fetchStateFromSheet();
+  }
+  window.addEventListener("hashchange", checkTicketHash);
+</script>
+</body>
+</html>
