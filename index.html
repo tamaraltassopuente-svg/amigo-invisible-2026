@@ -24,6 +24,10 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     margin: 0;
     padding: 10px;
@@ -277,7 +281,7 @@
     cursor: pointer;
   }
 
-  /* Teclado numérico táctil en pantalla (sin abrir teclado de Android/iOS) */
+  /* Teclado numérico táctil en pantalla */
   .admin-pin-panel {
     max-width: 360px;
     margin: 0 auto 18px;
@@ -368,7 +372,7 @@
     border: 3px solid #fbbf24;
     border-radius: 18px;
     padding: 16px 24px;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 900;
     cursor: pointer;
     box-shadow: 0 8px 18px rgba(20, 83, 45, 0.35);
@@ -398,16 +402,9 @@
     border-color: #bae6fd;
   }
 
-  .btn-gold {
-    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
-    color: #fef08a;
-    border: 2px solid #f59e0b;
-    border-radius: 12px;
-    padding: 10px 14px;
-    font-size: 1rem;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 3px 8px rgba(153, 27, 27, 0.25);
+  .btn-amber {
+    background: linear-gradient(135deg, #d97706 0%, #92400e 100%);
+    border-color: #fef08a;
   }
 
   /* Barra Superior de Usuario */
@@ -421,11 +418,11 @@
     padding: 14px 16px;
     border-radius: 16px;
     border: 2px solid #f59e0b;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
 
   .top-user-strip .saludo {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     font-weight: 900;
     color: #14532d;
   }
@@ -436,9 +433,67 @@
     border: 2px solid #9ca3af;
     border-radius: 12px;
     padding: 10px 14px;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 800;
     cursor: pointer;
+  }
+
+  /* Grilla de 5 botones rápidos del Panel Admin */
+  .admin-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .admin-nav-btn {
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 10px;
+    font-size: 0.98rem;
+    font-weight: 900;
+    cursor: pointer;
+    text-align: center;
+    background-color: #f8fafc;
+    color: #1e293b;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  }
+
+  .admin-nav-btn:active {
+    transform: scale(0.98);
+  }
+
+  .admin-nav-btn.nav-tablero {
+    background-color: #dbeafe;
+    border-color: #3b82f6;
+    color: #1e3a8a;
+  }
+
+  .admin-nav-btn.nav-peques {
+    background-color: #ecfccb;
+    border-color: #65a30d;
+    color: #365314;
+  }
+
+  .admin-nav-btn.nav-sorteo {
+    background-color: #fef3c7;
+    border-color: #d97706;
+    color: #92400e;
+  }
+
+  .admin-nav-btn.nav-deseos {
+    background-color: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+
+  .admin-nav-btn.nav-amigo {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+    border-color: #f59e0b;
+    color: #fef08a;
+    font-size: 1.05rem;
   }
 
   /* Tarjeta Mi Amigo Invisible en vista de Usuario */
@@ -828,42 +883,88 @@
     border: 3px solid #d97706;
     border-radius: 18px;
     padding: 16px 12px;
-    overflow-x: auto;
+  }
+
+  .draw-mode-alert {
+    background-color: #fffbeb;
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #78350f;
+  }
+
+  .draw-person-card {
+    background-color: #ffffff;
+    border: 2px solid #fde68a;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+
+  .draw-person-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .draw-person-name {
+    font-size: 1.12rem;
+    font-weight: 900;
+    color: #111827;
+  }
+
+  .draw-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
   }
 
   .spoiler-mask {
     font-family: monospace;
     background-color: #1f2937;
     color: #fbbf24;
-    padding: 5px 10px;
+    padding: 4px 10px;
     border-radius: 8px;
     letter-spacing: 2px;
     font-weight: bold;
     display: inline-block;
   }
 
+  .wa-btn, .screen-btn, .copy-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 6px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
   .wa-btn {
     background-color: #16a34a;
     color: #ffffff;
-    text-decoration: none;
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-weight: 800;
-    font-size: 0.98rem;
-    display: inline-block;
-    margin: 3px 4px 3px 0;
+  }
+
+  .screen-btn {
+    background-color: #1d4ed8;
+    color: #ffffff;
   }
 
   .copy-btn {
     background-color: #4b5563;
     color: #ffffff;
-    border: none;
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-weight: 800;
-    font-size: 0.95rem;
-    cursor: pointer;
-    margin: 3px 0;
   }
 
   /* Vista Revelación de Ticket Secreto / Mi Amigo Invisible */
@@ -965,13 +1066,12 @@
     .login-card-panel h2 { font-size: 1.45rem; }
     .login-card-panel p { font-size: 1.05rem; }
     .big-select { height: 56px; font-size: 18px; padding: 10px 12px; }
-    .btn-primary { font-size: 18px; padding: 14px 16px; min-height: 54px; }
-    .top-user-strip .saludo { font-size: 1.18rem; }
+    .btn-primary { font-size: 17px; padding: 14px 14px; min-height: 52px; }
+    .top-user-strip .saludo { font-size: 1.15rem; }
     .wish-card { padding: 14px 10px; }
     .wish-title { font-size: 1.15rem; }
     label.field-label { font-size: 1.05rem; }
     th, td { padding: 8px 4px; font-size: 0.92rem; }
-    .wa-btn, .copy-btn { display: block; width: 100%; text-align: center; margin: 4px 0; }
     .target-badge { font-size: 1.45rem; padding: 12px; }
   }
 </style>
@@ -1072,7 +1172,7 @@
           <option value="Emilio">Emilio</option>
         </select>
 
-        <!-- Teclado numérico en pantalla exclusivo para Tamara y Cristian (cero teclado Android/iOS) -->
+        <!-- Teclado numérico en pantalla exclusivo para Tamara y Cristian -->
         <div id="admin-pin-box" class="admin-pin-panel hidden">
           <span class="admin-pin-title">🔐 Tocá tu clave de Admin (4 números):</span>
           <div class="pin-dots-row" id="pin-dots-display">
@@ -1169,18 +1269,25 @@
     <div id="view-admin" class="hidden">
       <div class="top-user-strip">
         <span class="saludo" id="admin-greeting">👑 Panel Admin</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; width:100%;">
-          <button type="button" class="btn-gold" onclick="openMySecretSantaFromAdmin()">🎅 Mi Amigo Invisible</button>
-          <button type="button" class="btn-mini add" onclick="switchAdminToOwnWishes()">🎁 Cargar MIS deseos</button>
+        <div style="display:flex; gap:6px;">
           <button type="button" class="btn-mini add" onclick="refreshFromSheet()">🔄 Actualizar</button>
-          <button type="button" class="btn-switch" onclick="goHome()">🚪 Salir</button>
+          <button type="button" class="btn-switch" style="padding:8px 12px;" onclick="goHome()">🚪 Salir</button>
+        </div>
+
+        <!-- Los 5 botones principales de navegación rápida -->
+        <div class="admin-nav-grid">
+          <button type="button" class="admin-nav-btn nav-tablero" onclick="scrollToAdminSection('admin-sec-tablero')">📋 Tablero</button>
+          <button type="button" class="admin-nav-btn nav-peques" onclick="scrollToAdminSection('admin-sec-peques')">🧸 Regalo Peques</button>
+          <button type="button" class="admin-nav-btn nav-sorteo" onclick="scrollToAdminSection('admin-sec-sorteo')">🎲 Realizar Sorteo</button>
+          <button type="button" class="admin-nav-btn nav-deseos" onclick="switchAdminToOwnWishes()">🎁 Mis Deseos</button>
+          <button type="button" class="admin-nav-btn nav-amigo" onclick="openMySecretSantaFromAdmin()">🎅 Amigo Invisible</button>
         </div>
       </div>
 
       <div id="sync-status-badge" class="sync-badge online">🟢 Conectado a Google Sheets (todos ven los datos en vivo)</div>
 
-      <div class="admin-card">
-        <h3>📋 Estado de los Adultos/as (<span id="progress-count">0/11</span>)</h3>
+      <div id="admin-sec-tablero" class="admin-card">
+        <h3>📋 Tablero de los Adultos/as (<span id="progress-count">0/11</span>)</h3>
         <p style="margin-top:0; color:#4b5563;">Podés ver o ayudar a cargar los deseos de cualquier familiar antes del sorteo.</p>
         <table>
           <thead>
@@ -1195,7 +1302,7 @@
         </table>
       </div>
 
-      <div class="admin-card" style="border: 3px solid #65a30d; background-color: #f7fee7;">
+      <div id="admin-sec-peques" class="admin-card" style="border: 3px solid #65a30d; background-color: #f7fee7;">
         <h3 style="color:#365314;">🧸 Cartas a Papá Noel de los Chicos (Matheo, Lola, Bruno, Vitto)</h3>
         <div style="background:#fef08a; border:2px solid #ca8a04; border-radius:12px; padding:10px 12px; margin-bottom:12px; color:#713f12; font-weight:800;">
           🎁 Regalo obligatorio o nada (pequeño presente, que no haya diferencias).
@@ -1203,38 +1310,35 @@
         <div id="admin-kids-list-container"></div>
       </div>
 
-      <div class="draw-box">
+      <div id="admin-sec-sorteo" class="draw-box">
         <h3 style="margin-top:0; font-size:1.35rem; color:#92400e;">🎲 Sorteo del Amigo Invisible (Cero Spoilers)</h3>
         <p style="margin-top:0; line-height:1.45;">
-          El botón <strong>💬 Enviar WhatsApp</strong> abre directamente el WhatsApp de cada familiar con su <strong>Link Secreto único</strong>. Además, cada familiar y admin puede ver su propio Amigo Invisible entrando con su nombre en esta página.
+          Podés hacer un <strong>Sorteo de Prueba</strong> (solo lo ves vos, no guarda ni avisa a nadie) o el <strong>Sorteo Oficial</strong> (guarda en la planilla y habilita a todos).
         </p>
+
+        <div id="saved-draw-warning" class="draw-mode-alert hidden">
+          ⚠️ <strong>Atención:</strong> Hay un sorteo guardado en la planilla (por eso los usuarios ven <em>"¡Ya se realizó el sorteo!"</em>). Si fue solo una prueba, tocá <strong>"🗑️ Borrar / Reiniciar sorteo"</strong> abajo.
+        </div>
 
         <div style="background:white; padding:12px; border-radius:12px; margin-bottom:14px; border:1px solid #f59e0b;">
           <label style="font-weight:800; display:block; margin-bottom:4px;">📱 Celular de prueba (opcional):</label>
           <span style="font-size:0.95rem; color:#4b5563; display:block; margin-bottom:6px;">
             Dejalo vacío para abrir el WhatsApp real de cada familiar. Si ponés tu número, te llegan todos a vos para probar.
           </span>
-          <input type="text" id="test-phone-input" value="" placeholder="Opcional: tu celular (ej: 5491165154960)" style="margin-bottom:0;" oninput="if(state.drawPairs) renderDrawResults();">
+          <input type="text" id="test-phone-input" value="" placeholder="Opcional: tu celular (ej: 5491165154960)" style="margin-bottom:0;" oninput="if(getDisplayedDrawPairs()) renderDrawResults();">
         </div>
 
         <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
-          <button type="button" id="btn-run-draw" class="btn-primary btn-red" onclick="runDraw()">🎲 Realizar sorteo de prueba (11 participantes)</button>
+          <button type="button" id="btn-test-draw" class="btn-primary btn-blue" onclick="runTestDrawOnly()">🧪 Simular sorteo de prueba (no guarda)</button>
+          <button type="button" id="btn-run-draw" class="btn-primary btn-red" onclick="runOfficialDraw()">🎲 Realizar SORTEO OFICIAL (11 participantes)</button>
+          <button type="button" id="btn-reset-draw" class="btn-switch hidden" style="border-color:#dc2626; color:#991b1b; background:#fee2e2;" onclick="resetAllDraw()">🗑️ Borrar / Reiniciar sorteo</button>
           <button type="button" id="btn-toggle-spoilers" class="btn-switch hidden" onclick="toggleSpoilers()">👁️ Revelar / Ocultar asignados</button>
         </div>
 
         <div id="draw-status-banner" class="toast success hidden" style="margin-bottom:14px;"></div>
 
         <div id="draw-results-area" class="hidden">
-          <table style="background:white; border-radius:12px; overflow:hidden;">
-            <thead>
-              <tr>
-                <th>Participante</th>
-                <th>Le regala a...</th>
-                <th>WhatsApp</th>
-              </tr>
-            </thead>
-            <tbody id="draw-results-tbody"></tbody>
-          </table>
+          <div id="draw-results-cards"></div>
         </div>
       </div>
     </div>
@@ -1244,9 +1348,6 @@
 <script>
   var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEcQ1nfVC0rcu6Pa3c1dgIYFLvvmTZ0d7NDrhHARgPXNAhkTbW-ec40Tmvp5dBJAM/exec";
   var ADMIN_PIN = "2326";
-
-  /* Cambiar a true cuando Tamara dé el OK final: al apretar "Realizar sorteo" quedará bloqueado para siempre */
-  var MODO_SORTEO_FINAL = false;
 
   var USERS = [
     { name: "Tamara", role: "admin", phone: "5491165154960" },
@@ -1261,6 +1362,26 @@
     { name: "Matias", role: "user", phone: "5491170042346" },
     { name: "Emilio", role: "user", phone: "5492944586236" }
   ];
+
+  /* Combinaciones prohibidas en el sorteo */
+  var FORBIDDEN_PAIRS = [
+    { giver: "Tamara", receiver: "Walter" },
+    { giver: "Norma", receiver: "Matias" },
+    { giver: "Cristian Gustavo", receiver: "Lule" },
+    { giver: "Martin", receiver: "Lule" },
+    { giver: "Lule", receiver: "Martin" },
+    { giver: "María Ángeles", receiver: "Hugo" },
+    { giver: "Hugo", receiver: "María Ángeles" }
+  ];
+
+  function isForbiddenPair(giverName, receiverName) {
+    for (var i = 0; i < FORBIDDEN_PAIRS.length; i++) {
+      if (FORBIDDEN_PAIRS[i].giver === giverName && FORBIDDEN_PAIRS[i].receiver === receiverName) {
+        return true;
+      }
+    }
+    return false;
+  }
 
   var KIDS = ["Matheo", "Lola", "Bruno", "Vitto"];
   var STORAGE_KEY = "amigo_invisible_familia_2026_prod";
@@ -1309,6 +1430,7 @@
   }
 
   var state = loadLocalState();
+  var previewDrawPairs = null;
   var currentUser = null;
   var editingTargetType = "user";
   var draftWishes = [];
@@ -1389,11 +1511,22 @@
     }
   }
 
-  function findDrawPairForGiver(giverName) {
-    if (!state.drawPairs || !Array.isArray(state.drawPairs)) return null;
-    for (var i = 0; i < state.drawPairs.length; i++) {
-      if (state.drawPairs[i].giver === giverName) {
-        return state.drawPairs[i];
+  function hasOfficialDraw() {
+    return Array.isArray(state.drawPairs) && state.drawPairs.length > 0;
+  }
+
+  function getDisplayedDrawPairs() {
+    if (hasOfficialDraw()) return state.drawPairs;
+    if (Array.isArray(previewDrawPairs) && previewDrawPairs.length > 0) return previewDrawPairs;
+    return null;
+  }
+
+  function findDrawPairForGiver(giverName, listToSearch) {
+    var source = listToSearch || (hasOfficialDraw() ? state.drawPairs : null);
+    if (!source || !Array.isArray(source)) return null;
+    for (var i = 0; i < source.length; i++) {
+      if (source[i].giver === giverName) {
+        return source[i];
       }
     }
     return null;
@@ -1506,7 +1639,7 @@
     return null;
   }
 
-  /* --- TECLADO NUMÉRICO EN PANTALLA PARA ADMIN (SIN ABRIR TECLADO MÓVIL) --- */
+  /* --- TECLADO NUMÉRICO EN PANTALLA PARA ADMIN --- */
   function updatePinDotsUi() {
     for (var i = 0; i < 4; i++) {
       var box = document.getElementById("pin-dot-" + i);
@@ -1626,12 +1759,7 @@
       openAdminView();
       return;
     }
-    var targetUser = document.getElementById("view-user").getAttribute("data-target-user");
-    if (currentUser && currentUser.role === "admin" && targetUser !== currentUser.name) {
-      openAdminView();
-      return;
-    }
-    if (currentUser && currentUser.role === "admin" && targetUser === currentUser.name) {
+    if (currentUser && currentUser.role === "admin") {
       openAdminView();
       return;
     }
@@ -1646,7 +1774,7 @@
       return;
     }
 
-    var myPair = findDrawPairForGiver(targetName);
+    var myPair = findDrawPairForGiver(targetName, state.drawPairs);
     if (myPair) {
       box.innerHTML =
         "<div class='my-secret-santa-card'>" +
@@ -1657,16 +1785,16 @@
     } else {
       box.innerHTML =
         "<div class='my-secret-santa-pending'>" +
-          "⏳ <strong>Sorteo pendiente:</strong> Cuando todos completen su carta y se realice el sorteo, vas a poder ver acá mismo a tu Amigo Invisible y sus deseos." +
+          "⏳ <strong>Sorteo pendiente:</strong> Cuando todos completen su carta y se realice el sorteo oficial, vas a poder ver acá mismo a tu Amigo Invisible y sus deseos." +
         "</div>";
     }
   }
 
   function openMySecretSantaForUser(giverName) {
     dismissAnyKeyboard();
-    var pair = findDrawPairForGiver(giverName);
+    var pair = findDrawPairForGiver(giverName, state.drawPairs);
     if (!pair) {
-      showToast("⏳ Todavía no se realizó el sorteo.", false);
+      showToast("⏳ Todavía no se realizó el sorteo oficial.", false);
       return;
     }
     ticketReturnMode = (currentUser && currentUser.role === "admin") ? "admin" : "user";
@@ -1684,9 +1812,9 @@
   function openMySecretSantaFromAdmin() {
     dismissAnyKeyboard();
     if (!currentUser) return;
-    var pair = findDrawPairForGiver(currentUser.name);
+    var pair = findDrawPairForGiver(currentUser.name, getDisplayedDrawPairs());
     if (!pair) {
-      showToast("⏳ Todavía no realizaste ningún sorteo. Tocá '🎲 Realizar sorteo' más abajo.", false);
+      showToast("⏳ Todavía no realizaste ningún sorteo. Tocá '🎲 Realizar Sorteo' para simular o hacer el oficial.", false);
       return;
     }
     ticketReturnMode = "admin";
@@ -1699,6 +1827,13 @@
       kidsWishes: fullKids
     });
     window.scrollTo(0, 0);
+  }
+
+  function scrollToAdminSection(sectionId) {
+    var el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   function openUserWishesView(targetName) {
@@ -2182,27 +2317,35 @@
 
     document.getElementById("progress-count").textContent = readyCount + "/" + USERS.length;
     renderAdminKidsSection();
-    updateDrawButtonState();
+    updateDrawUiControls();
 
-    if (state.drawPairs && state.drawPairs.length > 0) {
+    if (getDisplayedDrawPairs()) {
       renderDrawResults();
+    } else {
+      document.getElementById("draw-results-area").classList.add("hidden");
+      document.getElementById("btn-toggle-spoilers").classList.add("hidden");
     }
   }
 
-  function updateDrawButtonState() {
-    var btn = document.getElementById("btn-run-draw");
-    if (!btn) return;
-    if (MODO_SORTEO_FINAL) {
-      if (state.drawPairs && state.drawPairs.length > 0) {
-        btn.textContent = "🔒 Sorteo definitivo ya realizado y bloqueado";
-        btn.disabled = true;
-      } else {
-        btn.textContent = "🎲 Realizar sorteo DEFINITIVO (1 sola vez)";
-        btn.disabled = false;
-      }
+  function updateDrawUiControls() {
+    var warnBox = document.getElementById("saved-draw-warning");
+    var resetBtn = document.getElementById("btn-reset-draw");
+    var officialBtn = document.getElementById("btn-run-draw");
+
+    if (hasOfficialDraw()) {
+      if (warnBox) warnBox.classList.remove("hidden");
+      if (resetBtn) resetBtn.classList.remove("hidden");
+      if (officialBtn) officialBtn.textContent = "🔄 Re-sortear SORTEO OFICIAL (reemplazar)";
     } else {
-      btn.textContent = "🎲 Realizar sorteo de prueba (11 participantes)";
-      btn.disabled = false;
+      if (warnBox) warnBox.classList.add("hidden");
+      if (officialBtn) officialBtn.textContent = "🎲 Realizar SORTEO OFICIAL (guardar para todos)";
+      if (resetBtn) {
+        if (previewDrawPairs && previewDrawPairs.length > 0) {
+          resetBtn.classList.remove("hidden");
+        } else {
+          resetBtn.classList.add("hidden");
+        }
+      }
     }
   }
 
@@ -2241,28 +2384,12 @@
     if (currentUser) openUserWishesView(currentUser.name);
   }
 
-  /* Sorteo cíclico cerrado (11 participantes) con bloqueo Cristian -> Lule */
-  function runDraw() {
-    dismissAnyKeyboard();
-    if (MODO_SORTEO_FINAL && state.drawPairs && state.drawPairs.length > 0) {
-      showToast("🔒 El sorteo definitivo ya fue realizado y está bloqueado.", false);
-      updateDrawButtonState();
-      return;
-    }
-
-    if (MODO_SORTEO_FINAL) {
-      if (!confirm("⚠️ ATENCIÓN: Vas a realizar el SORTEO DEFINITIVO. Una vez hecho, quedará bloqueado para siempre y nadie podrá volver a sortear. ¿Confirmás?")) {
-        return;
-      }
-    } else if (state.drawPairs && state.drawPairs.length > 0) {
-      if (!confirm("Ya hay un sorteo de prueba guardado. ¿Querés volver a sortear y reemplazarlo?")) {
-        return;
-      }
-    }
-
+  function generateValidPairsArray() {
     var pool = USERS.slice();
     var invalidDraw = true;
-    while (invalidDraw) {
+    var attempts = 0;
+    while (invalidDraw && attempts < 5000) {
+      attempts++;
       for (var i = pool.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
         var tmp = pool[i];
@@ -2271,7 +2398,9 @@
       }
       invalidDraw = false;
       for (var c = 0; c < pool.length; c++) {
-        if (pool[c].name === "Cristian Gustavo" && pool[(c + 1) % pool.length].name === "Lule") {
+        var giver = pool[c].name;
+        var receiver = pool[(c + 1) % pool.length].name;
+        if (isForbiddenPair(giver, receiver)) {
           invalidDraw = true;
           break;
         }
@@ -2296,6 +2425,39 @@
         }
       }
     }
+    return ordered;
+  }
+
+  /* Sorteo de prueba SOLO en memoria (NO guarda en Google Sheets, NO cambia estado a usuarios) */
+  function runTestDrawOnly() {
+    dismissAnyKeyboard();
+    if (hasOfficialDraw()) {
+      showToast("⚠️ Ya hay un sorteo oficial guardado. Si querés simular de cero, primero tocá '🗑️ Borrar / Reiniciar sorteo'.", false);
+      return;
+    }
+    previewDrawPairs = generateValidPairsArray();
+    spoilersVisible = false;
+    updateDrawUiControls();
+    renderDrawResults();
+
+    var banner = document.getElementById("draw-status-banner");
+    banner.textContent = "🧪 Sorteo de PRUEBA listo (solo en tu pantalla). Los demás usuarios siguen viendo 'Sorteo pendiente'.";
+    banner.classList.remove("hidden");
+    showToast("🧪 Simulación de prueba generada (sin guardar).", true);
+  }
+
+  /* Sorteo OFICIAL (guarda en Google Sheets y habilita a todos los usuarios) */
+  function runOfficialDraw() {
+    dismissAnyKeyboard();
+    var msgConfirm = hasOfficialDraw()
+      ? "⚠️ Ya existe un sorteo guardado. ¿Querés volver a sortear y reemplazarlo para todos?"
+      : "🎄 ¿Confirmás realizar el SORTEO OFICIAL? Se guardará en la planilla y todos los familiares podrán ver a su Amigo Invisible.";
+
+    if (!confirm(msgConfirm)) {
+      return;
+    }
+
+    var ordered = generateValidPairsArray();
 
     postToSheet({
       action: "saveDraw",
@@ -2303,17 +2465,51 @@
     }, function (ok) {
       if (!ok) return;
       state.drawPairs = ordered;
+      previewDrawPairs = null;
       spoilersVisible = false;
       persistLocal();
-      updateDrawButtonState();
+      updateDrawUiControls();
       renderDrawResults();
 
       var banner = document.getElementById("draw-status-banner");
-      banner.textContent = MODO_SORTEO_FINAL
-        ? "🔒 ¡Sorteo DEFINITIVO guardado y bloqueado! Cada familiar ya puede ver a su Amigo Invisible."
-        : "✅ ¡Sorteo guardado con éxito (11 participantes)! Tocá '🎅 Mi Amigo Invisible' arriba para ver el tuyo o enviá los WhatsApp.";
+      banner.textContent = "✅ ¡SORTEO OFICIAL guardado (11 participantes)! Todos ya pueden ver a su Amigo Invisible.";
       banner.classList.remove("hidden");
-      showToast("✅ ¡Sorteo realizado y guardado!", true);
+      showToast("✅ ¡Sorteo oficial guardado para toda la familia!", true);
+    });
+  }
+
+  /* Borrar sorteo guardado o de prueba */
+  function resetAllDraw() {
+    dismissAnyKeyboard();
+    if (!confirm("🗑️ ¿Seguro que querés borrar el sorteo actual? Todos volverán a ver 'Sorteo pendiente'.")) {
+      return;
+    }
+
+    if (!hasOfficialDraw()) {
+      previewDrawPairs = null;
+      spoilersVisible = false;
+      updateDrawUiControls();
+      document.getElementById("draw-results-area").classList.add("hidden");
+      document.getElementById("btn-toggle-spoilers").classList.add("hidden");
+      document.getElementById("draw-status-banner").classList.add("hidden");
+      showToast("🗑️ Simulación de prueba borrada.", true);
+      return;
+    }
+
+    postToSheet({
+      action: "saveDraw",
+      pairs: []
+    }, function (ok) {
+      if (!ok) return;
+      state.drawPairs = null;
+      previewDrawPairs = null;
+      spoilersVisible = false;
+      persistLocal();
+      updateDrawUiControls();
+      document.getElementById("draw-results-area").classList.add("hidden");
+      document.getElementById("btn-toggle-spoilers").classList.add("hidden");
+      document.getElementById("draw-status-banner").classList.add("hidden");
+      showToast("✅ ¡Sorteo borrado! Ahora todos ven 'Sorteo pendiente'.", true);
     });
   }
 
@@ -2363,17 +2559,17 @@
     return "https://tamaraltassopuente-svg.github.io/amigo-invisible-2026/";
   }
 
-  function buildSecretLinkUrl(pair) {
+  function buildSecretLinkUrl(pair, isPreviewOnly) {
     var base = getBaseAppUrl();
-    if (isCloudConfigured() && pair.token) {
+    if (!isPreviewOnly && isCloudConfigured() && pair.token) {
       return base + "#s=" + encodeURIComponent(pair.token);
     }
     var token = encodeTicket(buildTicketPayload(pair.giver, pair.receiver));
     return base + "#ticket=" + token;
   }
 
-  function buildSecretWaMessage(pair) {
-    var secretLink = buildSecretLinkUrl(pair);
+  function buildSecretWaMessage(pair, isPreviewOnly) {
+    var secretLink = buildSecretLinkUrl(pair, isPreviewOnly);
     return "🎄 ¡Hola " + pair.giver + "! Ya se hizo el sorteo del Amigo Invisible Navideño 2026 🎅\n\n🤫 Tocá tu link secreto personal para descubrir a quién te tocó regalar, ver su lista de deseos (presupuesto sugerido $30.000 a $40.000) y las cartas de los chicos (Matheo, Lola, Bruno y Vitto):\n" + secretLink;
   }
 
@@ -2382,10 +2578,28 @@
     return "https://api.whatsapp.com/send?phone=" + cleanPhone + "&text=" + encodeURIComponent(text);
   }
 
+  function previewParticipantTicket(idx) {
+    var list = getDisplayedDrawPairs();
+    if (!list || !list[idx]) return;
+    var pair = list[idx];
+    ticketReturnMode = "admin";
+    var fullWishes = state.wishesByUser[pair.receiver] || [];
+    var fullKids = state.wishesByKid || getDefaultKidsWishes();
+    openTicketView({
+      giver: pair.giver,
+      receiver: pair.receiver,
+      wishes: fullWishes,
+      kidsWishes: fullKids
+    });
+    window.scrollTo(0, 0);
+  }
+
   function copySecretWaText(idx) {
-    var pair = state.drawPairs[idx];
-    if (!pair) return;
-    var msg = buildSecretWaMessage(pair);
+    var list = getDisplayedDrawPairs();
+    if (!list || !list[idx]) return;
+    var pair = list[idx];
+    var isPreviewOnly = !hasOfficialDraw();
+    var msg = buildSecretWaMessage(pair, isPreviewOnly);
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(msg).then(function () {
         showToast("📋 Mensaje secreto para " + pair.giver + " copiado.", true);
@@ -2504,16 +2718,24 @@
   }
 
   function renderDrawResults() {
+    var list = getDisplayedDrawPairs();
+    if (!list || list.length === 0) {
+      document.getElementById("draw-results-area").classList.add("hidden");
+      document.getElementById("btn-toggle-spoilers").classList.add("hidden");
+      return;
+    }
+
     document.getElementById("draw-results-area").classList.remove("hidden");
     document.getElementById("btn-toggle-spoilers").classList.remove("hidden");
-    var tbody = document.getElementById("draw-results-tbody");
-    tbody.innerHTML = "";
+    var cardsContainer = document.getElementById("draw-results-cards");
+    cardsContainer.innerHTML = "";
 
+    var isPreviewOnly = !hasOfficialDraw();
     var overrideInput = document.getElementById("test-phone-input");
     var overridePhone = overrideInput ? overrideInput.value.replace(/\D/g, "") : "";
 
-    for (var i = 0; i < state.drawPairs.length; i++) {
-      var pair = state.drawPairs[i];
+    for (var i = 0; i < list.length; i++) {
+      var pair = list[i];
       var giverObj = null;
       for (var u = 0; u < USERS.length; u++) {
         if (USERS[u].name === pair.giver) {
@@ -2521,19 +2743,23 @@
           break;
         }
       }
-      var msg = buildSecretWaMessage(pair);
+      var msg = buildSecretWaMessage(pair, isPreviewOnly);
       var targetPhone = overridePhone || (giverObj ? giverObj.phone : "");
       var waUrl = buildWhatsAppApiUrl(targetPhone, msg);
 
-      var tr = document.createElement("tr");
-      tr.innerHTML =
-        "<td><strong>" + escapeHtml(pair.giver) + "</strong></td>" +
-        "<td>" + (spoilersVisible ? "<strong>" + escapeHtml(pair.receiver) + "</strong>" : "<span class='spoiler-mask'>••••••</span>") + "</td>" +
-        "<td>" +
-          "<a class='wa-btn' href='" + waUrl + "' target='_blank' rel='noopener noreferrer'>💬 Enviar WhatsApp</a>" +
+      var card = document.createElement("div");
+      card.className = "draw-person-card";
+      card.innerHTML =
+        "<div class='draw-person-top'>" +
+          "<span class='draw-person-name'>" + escapeHtml(pair.giver) + (isPreviewOnly ? " <span style='font-size:0.78rem; color:#0369a1;'>(Prueba)</span>" : "") + "</span>" +
+          "<span>Le regala a: " + (spoilersVisible ? "<strong style='color:#14532d;'>" + escapeHtml(pair.receiver) + "</strong>" : "<span class='spoiler-mask'>••••••</span>") + "</span>" +
+        "</div>" +
+        "<div class='draw-actions-grid'>" +
+          "<a class='wa-btn' href='" + waUrl + "' target='_blank' rel='noopener noreferrer'>💬 WhatsApp</a>" +
+          "<button type='button' class='screen-btn' onclick='previewParticipantTicket(" + i + ")'>📱 Ver pantalla</button>" +
           "<button type='button' class='copy-btn' onclick='copySecretWaText(" + i + ")'>📋 Copiar</button>" +
-        "</td>";
-      tbody.appendChild(tr);
+        "</div>";
+      cardsContainer.appendChild(card);
     }
   }
 
