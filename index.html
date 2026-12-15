@@ -824,6 +824,35 @@
   .hidden {
     display: none !important;
   }
+  display: none !important;
+  }
+@media (max-width: 540px) {
+    body { padding: 6px; }
+    .container { border-radius: 18px; border-width: 3px; }
+    header { padding: 14px 10px; }
+    .garland-strip { font-size: 1.1rem; letter-spacing: 2px; }
+    header h1 { font-size: 1.45rem; }
+    header p { font-size: 1rem; }
+    .content { padding: 12px 10px 22px; }
+    .flyer-card { padding: 16px 10px; }
+    .flyer-title { font-size: 1.4rem; letter-spacing: 2px; }
+    .flyer-text { font-size: 1.05rem; }
+    .flyer-budget { font-size: 1.25rem; }
+    details.kids-accordion > summary { font-size: 1rem; padding: 12px 14px; }
+    .login-card-panel { padding: 18px 12px; }
+    .login-card-panel h2 { font-size: 1.45rem; }
+    .login-card-panel p { font-size: 1.05rem; }
+    .big-select { height: 56px; font-size: 18px; padding: 10px 12px; }
+    .btn-primary { font-size: 18px; padding: 14px 16px; min-height: 54px; }
+    .top-user-strip .saludo { font-size: 1.15rem; }
+    .wish-card { padding: 14px 10px; }
+    .wish-title { font-size: 1.15rem; }
+    label.field-label { font-size: 1.05rem; }
+    input[type="text"], input[type="url"], input[type="password"] { font-size: 16px; padding: 12px; }
+    th, td { padding: 8px 4px; font-size: 0.92rem; }
+    .wa-btn, .sim-btn, .copy-btn { display: block; width: 100%; text-align: center; margin: 4px 0; }
+    .target-badge { font-size: 1.45rem; padding: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -1328,9 +1357,30 @@
       }
     }
 if (!found) return;
-    if (found.role === "admin" && prompt("🔐 Clave de Admin:") !== "2326") {
-      showToast("🔒 Clave incorrecta.", false);
-      return;
+    var oldPin = document.getElementById("inline-pin-wrap");
+    if (found.role !== "admin" && oldPin) oldPin.remove();
+    if (found.role === "admin") {
+      var pinWrap = document.getElementById("inline-pin-wrap");
+      if (!pinWrap) {
+        pinWrap = document.createElement("div");
+        pinWrap.id = "inline-pin-wrap";
+        pinWrap.style.cssText = "max-width:480px;margin:0 auto 16px;background:#fef3c7;border:3px solid #d97706;border-radius:16px;padding:12px;";
+        pinWrap.innerHTML = "<label style='display:block;font-weight:900;color:#92400e;margin-bottom:8px;font-size:1.05rem;'>🔐 Ingresá la clave de Admin (4 números):</label><input type='password' id='inline-pin-val' inputmode='numeric' pattern='[0-9]*' maxlength='4' placeholder='••••' style='width:170px;height:52px;margin:0 auto;display:block;text-align:center;font-size:24px;font-weight:900;letter-spacing:6px;border:3px solid #b45309;border-radius:12px;background:#fff;'>";
+        var btn = document.getElementById("btn-login-submit");
+        btn.parentNode.insertBefore(pinWrap, btn);
+        var inp = document.getElementById("inline-pin-val");
+        inp.onkeydown = function(e) { if (e.key === "Enter") { inp.blur(); loginSelected(); } };
+        setTimeout(function() { inp.focus(); }, 80);
+        return;
+      }
+      var pinInp = document.getElementById("inline-pin-val");
+      if (!pinInp || pinInp.value.trim() !== "2326") {
+        showToast("🔒 Ingresá el PIN de 4 números (2326) y tocá Entrar.", false);
+        if (pinInp) { pinInp.value = ""; pinInp.focus(); }
+        return;
+      }
+      pinInp.blur();
+      pinWrap.remove();
     }
     currentUser = found;
 
@@ -1880,11 +1930,21 @@ if (!found) return;
     }
 
     var pool = USERS.slice();
-    for (var i = pool.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = pool[i];
-      pool[i] = pool[j];
-      pool[j] = tmp;
+    var invalidDraw = true;
+    while (invalidDraw) {
+      for (var i = pool.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = pool[i];
+        pool[i] = pool[j];
+        pool[j] = tmp;
+      }
+      invalidDraw = false;
+      for (var c = 0; c < pool.length; c++) {
+        if (pool[c].name === "Cristian Gustavo" && pool[(c + 1) % pool.length].name === "Lule") {
+          invalidDraw = true;
+          break;
+        }
+      }
     }
 
     var pairs = [];
