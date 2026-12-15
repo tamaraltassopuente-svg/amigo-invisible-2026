@@ -37,6 +37,10 @@
     min-height: 100vh;
   }
 
+  body.has-admin-dock {
+    padding-bottom: 92px;
+  }
+
   .container {
     max-width: 760px;
     margin: 0 auto;
@@ -109,6 +113,56 @@
     background-color: #dcfce7;
     border-color: #16a34a;
     color: #14532d;
+  }
+
+  /* Barra fija inferior de navegación rápida para Admin */
+  .admin-fixed-dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1200;
+    background: linear-gradient(180deg, #14532d 0%, #052e16 100%);
+    border-top: 3px solid #f59e0b;
+    padding: 7px 6px 9px;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  .admin-fixed-dock-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+
+  .dock-btn {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #fef9c3;
+    border: 1.5px solid rgba(251, 191, 36, 0.45);
+    border-radius: 12px;
+    padding: 6px 2px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .dock-btn .dock-ico {
+    font-size: 1.15rem;
+  }
+
+  .dock-btn.active {
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+    color: #fef08a;
+    border-color: #fde047;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   }
 
   /* Tarjeta Flyer Navideño */
@@ -402,11 +456,6 @@
     border-color: #bae6fd;
   }
 
-  .btn-amber {
-    background: linear-gradient(135deg, #d97706 0%, #92400e 100%);
-    border-color: #fef08a;
-  }
-
   /* Barra Superior de Usuario */
   .top-user-strip {
     display: flex;
@@ -436,64 +485,6 @@
     font-size: 0.98rem;
     font-weight: 800;
     cursor: pointer;
-  }
-
-  /* Grilla de 5 botones rápidos del Panel Admin */
-  .admin-nav-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    width: 100%;
-    margin-top: 6px;
-  }
-
-  .admin-nav-btn {
-    border: 2px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 12px 10px;
-    font-size: 0.98rem;
-    font-weight: 900;
-    cursor: pointer;
-    text-align: center;
-    background-color: #f8fafc;
-    color: #1e293b;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-  }
-
-  .admin-nav-btn:active {
-    transform: scale(0.98);
-  }
-
-  .admin-nav-btn.nav-tablero {
-    background-color: #dbeafe;
-    border-color: #3b82f6;
-    color: #1e3a8a;
-  }
-
-  .admin-nav-btn.nav-peques {
-    background-color: #ecfccb;
-    border-color: #65a30d;
-    color: #365314;
-  }
-
-  .admin-nav-btn.nav-sorteo {
-    background-color: #fef3c7;
-    border-color: #d97706;
-    color: #92400e;
-  }
-
-  .admin-nav-btn.nav-deseos {
-    background-color: #dcfce7;
-    border-color: #16a34a;
-    color: #14532d;
-  }
-
-  .admin-nav-btn.nav-amigo {
-    grid-column: span 2;
-    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
-    border-color: #f59e0b;
-    color: #fef08a;
-    font-size: 1.05rem;
   }
 
   /* Tarjeta Mi Amigo Invisible en vista de Usuario */
@@ -1051,6 +1042,7 @@
   /* Adaptación móvil (Celulares) */
   @media (max-width: 540px) {
     body { padding: 6px; }
+    body.has-admin-dock { padding-bottom: 88px; }
     .container { border-radius: 18px; border-width: 3px; }
     header { padding: 14px 10px; }
     .garland-strip { font-size: 1.1rem; letter-spacing: 2px; }
@@ -1193,7 +1185,7 @@
             <button type="button" class="pin-key-btn" onclick="pressPinDigit('9')">9</button>
             <button type="button" class="pin-key-btn key-clear" onclick="clearPinDigits()">⌫ Borrar</button>
             <button type="button" class="pin-key-btn" onclick="pressPinDigit('0')">0</button>
-            <button type="button" class="pin-key-btn key-ok" onclick="loginSelected()">✅ Entrar</button>
+            <button type="button" class="pin-key-btn key-ok" onclick="submitPinManually()">✅ Entrar</button>
           </div>
         </div>
 
@@ -1273,15 +1265,6 @@
           <button type="button" class="btn-mini add" onclick="refreshFromSheet()">🔄 Actualizar</button>
           <button type="button" class="btn-switch" style="padding:8px 12px;" onclick="goHome()">🚪 Salir</button>
         </div>
-
-        <!-- Los 5 botones principales de navegación rápida -->
-        <div class="admin-nav-grid">
-          <button type="button" class="admin-nav-btn nav-tablero" onclick="scrollToAdminSection('admin-sec-tablero')">📋 Tablero</button>
-          <button type="button" class="admin-nav-btn nav-peques" onclick="scrollToAdminSection('admin-sec-peques')">🧸 Regalo Peques</button>
-          <button type="button" class="admin-nav-btn nav-sorteo" onclick="scrollToAdminSection('admin-sec-sorteo')">🎲 Realizar Sorteo</button>
-          <button type="button" class="admin-nav-btn nav-deseos" onclick="switchAdminToOwnWishes()">🎁 Mis Deseos</button>
-          <button type="button" class="admin-nav-btn nav-amigo" onclick="openMySecretSantaFromAdmin()">🎅 Amigo Invisible</button>
-        </div>
       </div>
 
       <div id="sync-status-badge" class="sync-badge online">🟢 Conectado a Google Sheets (todos ven los datos en vivo)</div>
@@ -1344,6 +1327,32 @@
     </div>
   </div>
 </div>
+
+<!-- BARRA FIJA INFERIOR CON LOS 5 BOTONES PARA ADMIN -->
+<nav id="admin-fixed-dock" class="admin-fixed-dock hidden" aria-label="Navegación rápida Admin">
+  <div class="admin-fixed-dock-inner">
+    <button type="button" id="dock-btn-tablero" class="dock-btn active" onclick="adminNavTo('tablero')">
+      <span class="dock-ico">📋</span>
+      <span>Tablero</span>
+    </button>
+    <button type="button" id="dock-btn-peques" class="dock-btn" onclick="adminNavTo('peques')">
+      <span class="dock-ico">🧸</span>
+      <span>Peques</span>
+    </button>
+    <button type="button" id="dock-btn-sorteo" class="dock-btn" onclick="adminNavTo('sorteo')">
+      <span class="dock-ico">🎲</span>
+      <span>Sorteo</span>
+    </button>
+    <button type="button" id="dock-btn-deseos" class="dock-btn" onclick="adminNavTo('deseos')">
+      <span class="dock-ico">🎁</span>
+      <span>Mis Deseos</span>
+    </button>
+    <button type="button" id="dock-btn-amigo" class="dock-btn" onclick="adminNavTo('amigo')">
+      <span class="dock-ico">🎅</span>
+      <span>Amigo</span>
+    </button>
+  </div>
+</nav>
 
 <script>
   var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEcQ1nfVC0rcu6Pa3c1dgIYFLvvmTZ0d7NDrhHARgPXNAhkTbW-ec40Tmvp5dBJAM/exec";
@@ -1437,6 +1446,7 @@
   var spoilersVisible = false;
   var toastTimer = null;
   var pinBuffer = "";
+  var isLoggingIn = false;
   var ticketReturnMode = "home";
 
   function persistLocal() {
@@ -1474,6 +1484,66 @@
     toastTimer = setTimeout(function () {
       el.className = "toast hidden";
     }, 5000);
+  }
+
+  function hideToast() {
+    var el = document.getElementById("toast-msg");
+    if (!el) return;
+    if (toastTimer) clearTimeout(toastTimer);
+    el.className = "toast hidden";
+  }
+
+  /* Control de la barra fija de Admin */
+  function updateAdminDockVisibility(activeTab) {
+    var dock = document.getElementById("admin-fixed-dock");
+    if (!dock) return;
+    if (currentUser && currentUser.role === "admin") {
+      dock.classList.remove("hidden");
+      document.body.classList.add("has-admin-dock");
+      if (activeTab) {
+        var ids = ["tablero", "peques", "sorteo", "deseos", "amigo"];
+        for (var i = 0; i < ids.length; i++) {
+          var btn = document.getElementById("dock-btn-" + ids[i]);
+          if (btn) {
+            if (ids[i] === activeTab) {
+              btn.classList.add("active");
+            } else {
+              btn.classList.remove("active");
+            }
+          }
+        }
+      }
+    } else {
+      dock.classList.add("hidden");
+      document.body.classList.remove("has-admin-dock");
+    }
+  }
+
+  function adminNavTo(tab) {
+    dismissAnyKeyboard();
+    if (!currentUser || currentUser.role !== "admin") return;
+
+    if (tab === "deseos") {
+      openUserWishesView(currentUser.name);
+      updateAdminDockVisibility("deseos");
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (tab === "amigo") {
+      openMySecretSantaFromAdmin();
+      return;
+    }
+
+    openAdminView();
+    updateAdminDockVisibility(tab);
+    if (tab === "tablero") {
+      scrollToAdminSection("admin-sec-tablero");
+    } else if (tab === "peques") {
+      scrollToAdminSection("admin-sec-peques");
+    } else if (tab === "sorteo") {
+      scrollToAdminSection("admin-sec-sorteo");
+    }
   }
 
   function escapeHtml(str) {
@@ -1639,7 +1709,7 @@
     return null;
   }
 
-  /* --- TECLADO NUMÉRICO EN PANTALLA PARA ADMIN --- */
+  /* --- TECLADO NUMÉRICO EN PANTALLA PARA ADMIN (SIN DOBLE DISPARO) --- */
   function updatePinDotsUi() {
     for (var i = 0; i < 4; i++) {
       var box = document.getElementById("pin-dot-" + i);
@@ -1655,28 +1725,49 @@
   }
 
   function clearPinDigits() {
+    if (isLoggingIn) return;
     pinBuffer = "";
     updatePinDotsUi();
   }
 
   function pressPinDigit(digit) {
     dismissAnyKeyboard();
+    if (isLoggingIn) return;
     if (pinBuffer.length >= 4) return;
     pinBuffer += String(digit);
     updatePinDotsUi();
     if (pinBuffer.length === 4) {
-      setTimeout(function () {
+      if (pinBuffer === ADMIN_PIN) {
+        hideToast();
         loginSelected();
-      }, 120);
+      } else {
+        showToast("🔒 Clave incorrecta. Tocá los 4 números de Admin.", false);
+        setTimeout(function () {
+          pinBuffer = "";
+          updatePinDotsUi();
+        }, 200);
+      }
     }
+  }
+
+  function submitPinManually() {
+    dismissAnyKeyboard();
+    if (isLoggingIn) return;
+    if (pinBuffer.length < 4) {
+      showToast("🔒 Tocá los 4 números de tu clave de Admin.", false);
+      return;
+    }
+    loginSelected();
   }
 
   function onUserSelectChange() {
     dismissAnyKeyboard();
+    isLoggingIn = false;
     var sel = document.getElementById("user-select");
     var pinBox = document.getElementById("admin-pin-box");
     var mainBtn = document.getElementById("btn-login-submit");
-    clearPinDigits();
+    pinBuffer = "";
+    updatePinDotsUi();
     if (!sel || !pinBox) return;
     var found = findUserByName(sel.value);
     if (found && found.role === "admin") {
@@ -1690,9 +1781,12 @@
 
   function goHome() {
     dismissAnyKeyboard();
+    isLoggingIn = false;
     currentUser = null;
     editingTargetType = "user";
-    clearPinDigits();
+    pinBuffer = "";
+    updatePinDotsUi();
+    updateAdminDockVisibility(null);
     var sel = document.getElementById("user-select");
     if (sel) sel.value = "";
     var pinBox = document.getElementById("admin-pin-box");
@@ -1709,6 +1803,8 @@
 
   function loginSelected() {
     dismissAnyKeyboard();
+    if (isLoggingIn) return;
+
     var sel = document.getElementById("user-select");
     var name = sel ? sel.value : "";
     if (!name) {
@@ -1725,21 +1821,27 @@
       if (mainBtn) mainBtn.classList.add("hidden");
       if (pinBuffer !== ADMIN_PIN) {
         showToast("🔒 Clave incorrecta. Tocá los 4 números de Admin.", false);
-        clearPinDigits();
+        pinBuffer = "";
+        updatePinDotsUi();
         return;
       }
-      clearPinDigits();
     }
 
+    isLoggingIn = true;
+    hideToast();
+    pinBuffer = "";
+    updatePinDotsUi();
     currentUser = found;
 
     var proceed = function () {
+      isLoggingIn = false;
       dismissAnyKeyboard();
       document.getElementById("view-login").classList.add("hidden");
       document.getElementById("view-ticket").classList.add("hidden");
       if (currentUser.role === "admin") {
         openAdminView();
       } else {
+        updateAdminDockVisibility(null);
         openUserWishesView(currentUser.name);
       }
       window.scrollTo(0, 0);
@@ -1806,6 +1908,9 @@
       wishes: fullWishes,
       kidsWishes: fullKids
     });
+    if (currentUser && currentUser.role === "admin") {
+      updateAdminDockVisibility("amigo");
+    }
     window.scrollTo(0, 0);
   }
 
@@ -1814,7 +1919,7 @@
     if (!currentUser) return;
     var pair = findDrawPairForGiver(currentUser.name, getDisplayedDrawPairs());
     if (!pair) {
-      showToast("⏳ Todavía no realizaste ningún sorteo. Tocá '🎲 Realizar Sorteo' para simular o hacer el oficial.", false);
+      showToast("⏳ Todavía no realizaste ningún sorteo. Tocá '🎲 Sorteo' abajo para simular o hacer el oficial.", false);
       return;
     }
     ticketReturnMode = "admin";
@@ -1826,6 +1931,7 @@
       wishes: fullWishes,
       kidsWishes: fullKids
     });
+    updateAdminDockVisibility("amigo");
     window.scrollTo(0, 0);
   }
 
@@ -1847,6 +1953,10 @@
 
     var isAdminHelping = currentUser && currentUser.name !== targetName;
     var isAdminOwnWishes = currentUser && currentUser.role === "admin" && currentUser.name === targetName;
+
+    if (currentUser && currentUser.role === "admin") {
+      updateAdminDockVisibility(isAdminOwnWishes ? "deseos" : "tablero");
+    }
 
     document.getElementById("user-greeting").textContent = isAdminHelping
       ? "✏️ Editando carta de: " + targetName
@@ -1909,6 +2019,7 @@
     document.getElementById("user-greeting").textContent = "🧸 Carta a Papá Noel de: " + kidName;
     document.getElementById("btn-user-back").textContent = "⬅️ Volver al Panel Admin";
     renderUserSecretSantaBanner(kidName, true);
+    updateAdminDockVisibility("peques");
 
     var ruleEl = document.getElementById("form-rule-text");
     if (ruleEl) {
@@ -2284,6 +2395,7 @@
     document.getElementById("view-ticket").classList.add("hidden");
     document.getElementById("view-admin").classList.remove("hidden");
     document.getElementById("admin-greeting").textContent = "👑 Panel Admin (" + currentUser.name + ")";
+    updateAdminDockVisibility("tablero");
 
     var badge = document.getElementById("sync-status-badge");
     if (badge) {
@@ -2380,10 +2492,6 @@
     container.innerHTML = html;
   }
 
-  function switchAdminToOwnWishes() {
-    if (currentUser) openUserWishesView(currentUser.name);
-  }
-
   function generateValidPairsArray() {
     var pool = USERS.slice();
     var invalidDraw = true;
@@ -2428,7 +2536,7 @@
     return ordered;
   }
 
-  /* Sorteo de prueba SOLO en memoria (NO guarda en Google Sheets, NO cambia estado a usuarios) */
+  /* Sorteo de prueba SOLO en memoria */
   function runTestDrawOnly() {
     dismissAnyKeyboard();
     if (hasOfficialDraw()) {
@@ -2446,7 +2554,7 @@
     showToast("🧪 Simulación de prueba generada (sin guardar).", true);
   }
 
-  /* Sorteo OFICIAL (guarda en Google Sheets y habilita a todos los usuarios) */
+  /* Sorteo OFICIAL */
   function runOfficialDraw() {
     dismissAnyKeyboard();
     var msgConfirm = hasOfficialDraw()
@@ -2591,6 +2699,7 @@
       wishes: fullWishes,
       kidsWishes: fullKids
     });
+    updateAdminDockVisibility("sorteo");
     window.scrollTo(0, 0);
   }
 
